@@ -48,6 +48,8 @@ class _SectionBody extends StatelessWidget {
               const PendingMatchesLoadEvent(),
             ),
           );
+        } else if (state.matches.isSuccess && state.matches.data!.isEmpty) {
+          
         }
         return Skeletonizer(
           enabled: state.matches.isLoading,

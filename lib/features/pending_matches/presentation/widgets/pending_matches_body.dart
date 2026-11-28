@@ -25,8 +25,7 @@ class PendingMatchesBody extends StatelessWidget {
               const PendingMatchesLoadEvent(),
             ),
           );
-        }
-        if (state.matches.isSuccess && state.matches.data!.isEmpty) {
+        } else if (state.matches.isSuccess && state.matches.data!.isEmpty) {
           return Center(
             child: Text(
               AppLocalizations.of(context)!.pendingMatchesEmpty,
