@@ -3,12 +3,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 import '../../../../core/config/base_state/base_state.dart';
-import '../../../../core/l10n/app_localizations.dart';
-import '../../../../core/theme/app_typography.dart';
 import '../../domain/entities/pending_match_entity.dart';
 import '../cubit/pending_matches_cubit.dart';
 import '../utils/pending_match_navigation.dart';
 import '../utils/pending_match_placeholders.dart';
+import 'how_it_works_section.dart';
 import 'pending_match_card.dart';
 import 'pending_matches_retry.dart';
 
@@ -26,11 +25,9 @@ class PendingMatchesBody extends StatelessWidget {
             ),
           );
         } else if (state.matches.isSuccess && state.matches.data!.isEmpty) {
-          return Center(
-            child: Text(
-              AppLocalizations.of(context)!.pendingMatchesEmpty,
-              style: context.text.bodyDefault,
-            ),
+          return const SingleChildScrollView(
+            padding: EdgeInsets.symmetric(vertical: 20),
+            child: HowItWorksSection(),
           );
         }
         return Skeletonizer(

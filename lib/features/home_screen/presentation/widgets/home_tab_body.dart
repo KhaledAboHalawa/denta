@@ -1,8 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
-import '../../../../core/l10n/app_localizations.dart';
-import '../../../../core/widgets/custom_button.dart';
 import '../../../pending_matches/presentation/widgets/pending_matches_section.dart';
 import '../../../questionnaire/domain/entities/verification_info_params.dart';
 import '../../../user_role_selection/presentation/widgets/role_selection_section.dart';
@@ -14,7 +12,6 @@ class HomeTabBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
     final padding = MediaQuery.of(context).padding;
 
     return Padding(
@@ -38,16 +35,6 @@ class HomeTabBody extends StatelessWidget {
             isLoading: false,
           ),
           const Expanded(child: PendingMatchesSection()),
-          Padding(
-            padding: EdgeInsets.fromLTRB(20, 0, 20, padding.bottom + 8),
-            child: CustomButton(
-              isLoading: false,
-              height: 56,
-              title: l10n.requestNewCase,
-              // TODO: open the new case request flow once it exists.
-              onPressed: () {},
-            ),
-          ),
         ],
       ),
     );

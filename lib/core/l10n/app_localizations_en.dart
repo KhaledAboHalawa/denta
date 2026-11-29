@@ -755,4 +755,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get editMatchTitle => 'Edit Case Request';
+
+  @override
+  String get howItWorksTitle => 'How It Works';
+
+  @override
+  String get howItWorksRequestCase => 'Request a case';
+
+  @override
+  String get howItWorksGetMatched => 'Get matched';
+
+  @override
+  String get howItWorksMeetPatient => 'Meet your patient';
 }

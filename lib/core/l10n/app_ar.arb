@@ -237,5 +237,9 @@
   "pendingMatchesLoadFailed": "تعذّر تحميل المطابقات المعلقة. اضغط لإعادة المحاولة.",
   "pendingMatchesEmpty": "لا توجد مطابقات معلقة حتى الآن.",
   "matchDetailsTitle": "تفاصيل الحالة",
-  "editMatchTitle": "تعديل طلب الحالة"
+  "editMatchTitle": "تعديل طلب الحالة",
+  "howItWorksTitle": "كيف يعمل",
+  "howItWorksRequestCase": "اطلب حالة",
+  "howItWorksGetMatched": "احصل على مطابقة",
+  "howItWorksMeetPatient": "قابل مريضك"
 }

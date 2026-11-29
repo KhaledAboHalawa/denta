@@ -1399,6 +1399,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Edit Case Request'**
   String get editMatchTitle;
+
+  /// No description provided for @howItWorksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How It Works'**
+  String get howItWorksTitle;
+
+  /// No description provided for @howItWorksRequestCase.
+  ///
+  /// In en, this message translates to:
+  /// **'Request a case'**
+  String get howItWorksRequestCase;
+
+  /// No description provided for @howItWorksGetMatched.
+  ///
+  /// In en, this message translates to:
+  /// **'Get matched'**
+  String get howItWorksGetMatched;
+
+  /// No description provided for @howItWorksMeetPatient.
+  ///
+  /// In en, this message translates to:
+  /// **'Meet your patient'**
+  String get howItWorksMeetPatient;
 }
 
 class _AppLocalizationsDelegate

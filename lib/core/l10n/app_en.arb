@@ -367,5 +367,9 @@
   "pendingMatchesLoadFailed": "Couldn't load pending matches. Tap to retry.",
   "pendingMatchesEmpty": "No pending matches yet.",
   "matchDetailsTitle": "Case Details",
-  "editMatchTitle": "Edit Case Request"
+  "editMatchTitle": "Edit Case Request",
+  "howItWorksTitle": "How It Works",
+  "howItWorksRequestCase": "Request a case",
+  "howItWorksGetMatched": "Get matched",
+  "howItWorksMeetPatient": "Meet your patient"
 }

@@ -22,6 +22,7 @@ abstract final class AppPalette {
   static const Color inputFill = Color(0xFFF7F7F9);
   static const Color primaryLight = Color(0xFFE4E5FA);
   static const Color secondaryLight = Color(0xFFF1F2FF);
+  static const Color secondaryHover = Color(0xFFBEC0E6);
   static const Color primaryActive = Color(0xFFC8C8F4);
   static const Color infoDark = Color(0xFF7890A0);
   static const Color glassLight = Color(0xFFEDF1F3);
@@ -63,6 +64,7 @@ class AppColorsExtension extends ThemeExtension<AppColorsExtension> {
     required this.inputFill,
     required this.primaryLight,
     required this.secondaryLight,
+    required this.secondaryHover,
     required this.primaryActive,
     required this.infoDark,
     required this.glassLight,
@@ -92,6 +94,7 @@ class AppColorsExtension extends ThemeExtension<AppColorsExtension> {
   final Color inputFill;
   final Color primaryLight;
   final Color secondaryLight;
+  final Color secondaryHover;
   final Color primaryActive;
   final Color infoDark;
   final Color glassLight;
@@ -118,6 +121,7 @@ class AppColorsExtension extends ThemeExtension<AppColorsExtension> {
     inputFill: AppPalette.inputFill,
     primaryLight: AppPalette.primaryLight,
     secondaryLight: AppPalette.secondaryLight,
+    secondaryHover: AppPalette.secondaryHover,
     primaryActive: AppPalette.primaryActive,
     infoDark: AppPalette.infoDark,
     glassLight: AppPalette.glassLight,
@@ -143,6 +147,7 @@ class AppColorsExtension extends ThemeExtension<AppColorsExtension> {
     inputFill: Color(0xFF252B40),
     primaryLight: AppPalette.primaryLight,
     secondaryLight: AppPalette.secondaryLight,
+    secondaryHover: AppPalette.secondaryHover,
     primaryActive: AppPalette.primaryActive,
     infoDark: AppPalette.infoDark,
     glassLight: AppPalette.glassLight,
@@ -169,6 +174,7 @@ class AppColorsExtension extends ThemeExtension<AppColorsExtension> {
     Color? inputFill,
     Color? primaryLight,
     Color? secondaryLight,
+    Color? secondaryHover,
     Color? primaryActive,
     Color? infoDark,
     Color? glassLight,
@@ -193,6 +199,7 @@ class AppColorsExtension extends ThemeExtension<AppColorsExtension> {
       inputFill: inputFill ?? this.inputFill,
       primaryLight: primaryLight ?? this.primaryLight,
       secondaryLight: secondaryLight ?? this.secondaryLight,
+      secondaryHover: secondaryHover ?? this.secondaryHover,
       primaryActive: primaryActive ?? this.primaryActive,
       infoDark: infoDark ?? this.infoDark,
       glassLight: glassLight ?? this.glassLight,
@@ -226,6 +233,7 @@ class AppColorsExtension extends ThemeExtension<AppColorsExtension> {
       inputFill: Color.lerp(inputFill, other.inputFill, t)!,
       primaryLight: Color.lerp(primaryLight, other.primaryLight, t)!,
       secondaryLight: Color.lerp(secondaryLight, other.secondaryLight, t)!,
+      secondaryHover: Color.lerp(secondaryHover, other.secondaryHover, t)!,
       primaryActive: Color.lerp(primaryActive, other.primaryActive, t)!,
       infoDark: Color.lerp(infoDark, other.infoDark, t)!,
       glassLight: Color.lerp(glassLight, other.glassLight, t)!,

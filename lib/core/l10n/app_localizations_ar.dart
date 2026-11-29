@@ -755,4 +755,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get editMatchTitle => 'تعديل طلب الحالة';
+
+  @override
+  String get howItWorksTitle => 'كيف يعمل';
+
+  @override
+  String get howItWorksRequestCase => 'اطلب حالة';
+
+  @override
+  String get howItWorksGetMatched => 'احصل على مطابقة';
+
+  @override
+  String get howItWorksMeetPatient => 'قابل مريضك';
 }

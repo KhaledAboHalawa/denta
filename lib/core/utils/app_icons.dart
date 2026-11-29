@@ -40,4 +40,7 @@ class AppIcons {
   static const String search = "assets/icons/search.svg";
   static const String alertCircle = "assets/icons/alert-circle.svg";
   static const String arrowRight = "assets/icons/arrow-right.svg";
+  static const String newspaper = "assets/icons/newspaper.svg";
+  static const String sparkles = "assets/icons/sparkles.svg";
+  static const String users = "assets/icons/users.svg";
 }
