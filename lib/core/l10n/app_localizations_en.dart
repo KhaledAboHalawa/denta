@@ -767,4 +767,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get howItWorksMeetPatient => 'Meet your patient';
+
+  @override
+  String get activeCasesLoadFailed =>
+      'Couldn\'t load active cases. Tap to retry.';
 }

@@ -5,18 +5,20 @@ class AppIndicator extends StatelessWidget {
   const AppIndicator({
     super.key,
     required this.currentIndex,
+    this.count = 4,
     this.selected,
     this.unSelected,
   });
   final Color? selected;
   final Color? unSelected;
   final int currentIndex;
+  final int count;
 
   @override
   Widget build(BuildContext context) {
     return Row(
       mainAxisSize: MainAxisSize.min,
-      children: List.generate(4, (index) {
+      children: List.generate(count, (index) {
         final isSelected = index == currentIndex;
         return AnimatedContainer(
           duration: const Duration(milliseconds: 500),

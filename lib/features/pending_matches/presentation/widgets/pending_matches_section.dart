@@ -22,7 +22,13 @@ import 'pending_matches_retry.dart';
 /// Home section: a short preview of the pending matches, a "View All" link
 /// to the full list, and the "Request New Case" button.
 class PendingMatchesSection extends StatelessWidget {
-  const PendingMatchesSection({super.key});
+  const PendingMatchesSection({super.key, required this.hasActiveCases});
+
+  /// Whether the user already has active cases, or `null` while that is still
+  /// loading. The "Request New Case" button is offered here only when it is
+  /// `true`; with no active cases the empty active-case card above already
+  /// has one.
+  final bool? hasActiveCases;
 
   @override
   Widget build(BuildContext context) {
@@ -30,13 +36,15 @@ class PendingMatchesSection extends StatelessWidget {
       create: (_) =>
           getIt<PendingMatchesCubit>()
             ..doIntent(const PendingMatchesLoadEvent()),
-      child: const _SectionBody(),
+      child: _SectionBody(hasActiveCases: hasActiveCases),
     );
   }
 }
 
 class _SectionBody extends StatelessWidget {
-  const _SectionBody();
+  const _SectionBody({required this.hasActiveCases});
+
+  final bool? hasActiveCases;
 
   static const _previewCount = 3;
 
@@ -50,20 +58,24 @@ class _SectionBody extends StatelessWidget {
               const PendingMatchesLoadEvent(),
             ),
           );
-        } else if (state.matches.isSuccess && state.matches.data!.isEmpty) {
+        } else if (state.matches.isSuccess &&
+            state.matches.data!.isEmpty &&
+            hasActiveCases == false) {
+          // First-timer: no active cases and no pending matches.
           return const SingleChildScrollView(child: HowItWorksSection());
         }
+        // Skeleton until both the matches and the active cases are known.
+        final isLoading = state.matches.isLoading || hasActiveCases == null;
         return Skeletonizer(
-          enabled: state.matches.isLoading,
+          enabled: isLoading,
           enableSwitchAnimation: true,
           child: _Preview(
-            matches: state.matches.isLoading
+            matches: isLoading
                 ? pendingMatchPlaceholders
                 : state.matches.data ?? [],
             previewCount: _previewCount,
-            // Only offered once there is at least one pending match.
             showRequestNewCase:
-                state.matches.isSuccess && state.matches.data!.isNotEmpty,
+                state.matches.isSuccess && hasActiveCases == true,
           ),
         );
       },
@@ -150,28 +162,36 @@ class _Preview extends StatelessWidget {
           child: Stack(
             fit: StackFit.expand,
             children: [
-              ListView.separated(
-                // Leave room under the last card so it can scroll clear of
-                // the floating button.
-                padding: EdgeInsets.fromLTRB(
-                  20,
-                  0,
-                  20,
-                  showRequestNewCase
-                      ? _buttonHeight + bottomInset + _buttonBottomGap + 16
-                      : 0,
+              if (preview.isEmpty)
+                Center(
+                  child: Text(
+                    l10n.pendingMatchesEmpty,
+                    style: context.text.bodyDefault,
+                  ),
+                )
+              else
+                ListView.separated(
+                  // Leave room under the last card so it can scroll clear of
+                  // the floating button.
+                  padding: EdgeInsets.fromLTRB(
+                    20,
+                    0,
+                    20,
+                    showRequestNewCase
+                        ? _buttonHeight + bottomInset + _buttonBottomGap + 16
+                        : 0,
+                  ),
+                  itemCount: preview.length,
+                  separatorBuilder: (_, _) => const SizedBox(height: 12),
+                  itemBuilder: (context, index) {
+                    final match = preview[index];
+                    return PendingMatchCard(
+                      match: match,
+                      onViewDetails: () => context.openMatchDetails(match.id),
+                      onEdit: () => context.editMatch(match.id),
+                    );
+                  },
                 ),
-                itemCount: preview.length,
-                separatorBuilder: (_, _) => const SizedBox(height: 12),
-                itemBuilder: (context, index) {
-                  final match = preview[index];
-                  return PendingMatchCard(
-                    match: match,
-                    onViewDetails: () => context.openMatchDetails(match.id),
-                    onEdit: () => context.editMatch(match.id),
-                  );
-                },
-              ),
               if (showRequestNewCase)
                 // Soft fade so cards dissolve under the floating button.
                 PositionedDirectional(

@@ -15,6 +15,16 @@ import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:shared_preferences/shared_preferences.dart' as _i460;
 
+import '../../features/active_cases/data/datasources/active_cases_data_source.dart'
+    as _i663;
+import '../../features/active_cases/data/repositories/active_cases_repo_impl.dart'
+    as _i364;
+import '../../features/active_cases/domain/repositories/active_cases_repo.dart'
+    as _i277;
+import '../../features/active_cases/domain/usecases/get_active_cases_use_case.dart'
+    as _i724;
+import '../../features/active_cases/presentation/cubit/active_cases_cubit.dart'
+    as _i987;
 import '../../features/forgot_password/presentation/bloc/forgot_password_bloc.dart'
     as _i161;
 import '../../features/notifications/data/datasources/notifications_local_data_source.dart'
@@ -94,6 +104,9 @@ extension GetItInjectableX on _i174.GetIt {
       preResolve: true,
     );
     gh.lazySingleton<_i361.Dio>(() => registerModule.dio());
+    gh.lazySingleton<_i663.ActiveCasesDataSource>(
+      () => _i663.ActiveCasesDataSource(),
+    );
     gh.lazySingleton<_i161.ForgotPasswordCubit>(
       () => _i161.ForgotPasswordCubit(),
     );
@@ -162,6 +175,11 @@ extension GetItInjectableX on _i174.GetIt {
         sharedPreferences: gh<_i460.SharedPreferences>(),
       ),
     );
+    gh.lazySingleton<_i277.ActiveCasesRepo>(
+      () => _i364.ActiveCasesRepoImpl(
+        activeCasesDataSource: gh<_i663.ActiveCasesDataSource>(),
+      ),
+    );
     gh.lazySingleton<_i1041.NotificationsCubit>(
       () => _i1041.NotificationsCubit(
         gh<_i373.GetNotificationsUseCase>(),
@@ -226,6 +244,14 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i527.OnboardingRepoImpl(
         onboardingDataSource: gh<_i304.OnboardingDataSource>(),
       ),
+    );
+    gh.lazySingleton<_i724.GetActiveCasesUseCase>(
+      () => _i724.GetActiveCasesUseCase(
+        activeCasesRepo: gh<_i277.ActiveCasesRepo>(),
+      ),
+    );
+    gh.factory<_i987.ActiveCasesCubit>(
+      () => _i987.ActiveCasesCubit(gh<_i724.GetActiveCasesUseCase>()),
     );
     return this;
   }

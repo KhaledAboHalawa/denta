@@ -1423,6 +1423,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Meet your patient'**
   String get howItWorksMeetPatient;
+
+  /// No description provided for @activeCasesLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load active cases. Tap to retry.'**
+  String get activeCasesLoadFailed;
 }
 
 class _AppLocalizationsDelegate

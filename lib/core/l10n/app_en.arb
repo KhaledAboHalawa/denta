@@ -371,5 +371,6 @@
   "howItWorksTitle": "How It Works",
   "howItWorksRequestCase": "Request a case",
   "howItWorksGetMatched": "Get matched",
-  "howItWorksMeetPatient": "Meet your patient"
+  "howItWorksMeetPatient": "Meet your patient",
+  "activeCasesLoadFailed": "Couldn't load active cases. Tap to retry."
 }

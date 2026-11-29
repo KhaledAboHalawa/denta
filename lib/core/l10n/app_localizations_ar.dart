@@ -767,4 +767,8 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get howItWorksMeetPatient => 'قابل مريضك';
+
+  @override
+  String get activeCasesLoadFailed =>
+      'تعذّر تحميل الحالات النشطة. اضغط لإعادة المحاولة.';
 }

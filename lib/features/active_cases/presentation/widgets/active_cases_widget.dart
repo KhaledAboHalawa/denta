@@ -1,21 +1,23 @@
 import 'package:denta/core/theme/app_colors.dart';
+import 'package:denta/features/active_cases/domain/entities/active_case_with_progress_entity.dart';
+import 'package:denta/features/active_cases/presentation/widgets/active_case_card.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 import '../../../../core/widgets/app_indicator.dart';
-import 'active_case_card.dart';
-import 'empty_active_case_card.dart';
+import '../../../home_screen/presentation/widgets/empty_active_case_card.dart';
 
 class ActiveCasesWidget extends StatefulWidget {
   const ActiveCasesWidget({
     super.key,
-    required this.casesCount,
+    required this.cases,
     required this.onRequestCase,
     required this.isLoading,
   });
 
-  /// Number of active cases. `0` shows [EmptyActiveCaseCard].
-  final int casesCount;
+  /// The student's active cases. Once loaded, an empty list shows
+  /// [EmptyActiveCaseCard].
+  final List<ActiveCaseWithProgressEntity> cases;
   final VoidCallback onRequestCase;
   final bool isLoading;
 
@@ -28,7 +30,7 @@ class _ActiveCasesWidgetState extends State<ActiveCasesWidget> {
 
   @override
   Widget build(BuildContext context) {
-    if (widget.casesCount == 0) {
+    if (!widget.isLoading && widget.cases.isEmpty) {
       return EmptyActiveCaseCard(onRequestCase: widget.onRequestCase);
     }
 
@@ -43,26 +45,33 @@ class _ActiveCasesWidgetState extends State<ActiveCasesWidget> {
                   child: ActiveCaseCard.dummy(appointment: DateTime.now()),
                 )
               : PageView.builder(
-                  itemCount: widget.casesCount,
+                  itemCount: widget.cases.length,
                   onPageChanged: (value) => setState(() {
                     _currentIndex = value;
                   }),
-                  itemBuilder: (context, index) => ActiveCaseCard(
-                    caseTitle: 'Root Canal Treatment',
-                    patientName: 'Salma Rashed',
-                    clinicName: 'Alexandria Clinic',
-                    appointment: DateTime(2026, 10, 18, 15),
-                    currentVisit: 4,
-                    totalVisits: 6,
-                    progress: 0.66,
-                    onLogSession: () {},
-                  ),
+                  itemBuilder: (context, index) {
+                    final item = widget.cases[index];
+                    final activeCase = item.activeCase;
+                    return ActiveCaseCard(
+                      caseTitle: activeCase.title,
+                      patientName: activeCase.patientName,
+                      clinicName: activeCase.clinicName,
+                      appointment: activeCase.appointment,
+                      currentVisit: activeCase.currentVisit,
+                      totalVisits: activeCase.totalVisits,
+                      progress: item.progress,
+                      onLogSession: () {},
+                    );
+                  },
                 ),
         ),
         widget.isLoading
             ? const SizedBox.shrink()
             : AppIndicator(
-                currentIndex: _currentIndex,
+                currentIndex: _currentIndex
+                    .clamp(0, widget.cases.length - 1)
+                    .toInt(),
+                count: widget.cases.length,
                 selected: context.appColors.primary,
                 unSelected: context.appColors.primaryActive,
               ),

@@ -241,5 +241,6 @@
   "howItWorksTitle": "كيف يعمل",
   "howItWorksRequestCase": "اطلب حالة",
   "howItWorksGetMatched": "احصل على مطابقة",
-  "howItWorksMeetPatient": "قابل مريضك"
+  "howItWorksMeetPatient": "قابل مريضك",
+  "activeCasesLoadFailed": "تعذّر تحميل الحالات النشطة. اضغط لإعادة المحاولة."
 }
