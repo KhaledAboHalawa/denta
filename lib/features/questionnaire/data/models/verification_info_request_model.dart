@@ -17,7 +17,8 @@ class VerificationInfoRequestModel {
     required this.academicYear,
     required this.governorate,
     required this.idCardPath,
-    this.avatarPath, this.gender,
+    this.avatarPath,
+    this.gender,
   });
 
   Future<FormData> toFormData() async {
@@ -26,7 +27,7 @@ class VerificationInfoRequestModel {
       'universityId': universityId,
       'academicYear': academicYear,
       'governorate': governorate,
-      'gender' : gender?.name
+      'gender': gender?.name,
     });
     form.files.add(
       MapEntry('idCard', await MultipartFile.fromFile(idCardPath)),

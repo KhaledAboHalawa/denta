@@ -27,8 +27,7 @@ class PendingMatchesCubit extends Cubit<PendingMatchesState> {
     final result = await getPendingMatchesUseCase();
     if (isClosed) return;
     result.when(
-      success: (list) =>
-          emit(state.copyWith(matches: BaseState.success(list))),
+      success: (list) => emit(state.copyWith(matches: BaseState.success(list))),
       error: (fail) =>
           emit(state.copyWith(matches: BaseState.error(fail.message))),
     );

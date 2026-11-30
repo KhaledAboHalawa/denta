@@ -13,9 +13,7 @@ class EditMatchScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar(
-        title: AppLocalizations.of(context)!.editMatchTitle,
-      ),
+      appBar: CustomAppBar(title: AppLocalizations.of(context)!.editMatchTitle),
       body: Center(child: Text(matchId)),
     );
   }

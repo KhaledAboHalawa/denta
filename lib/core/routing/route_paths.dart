@@ -13,5 +13,4 @@ abstract class RoutePaths {
   static const String pendingMatchesPath = '/pending_matches';
   static const String matchDetailsPath = '/match_details';
   static const String editMatchPath = '/edit_match';
-  
 }

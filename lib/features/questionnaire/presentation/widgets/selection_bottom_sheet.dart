@@ -17,7 +17,7 @@ Future<T?> showSelectionSheet<T>(
   required List<SelectionItem<T>> items,
   T? selected,
 }) {
-  return  showModalBottomSheet<T>(
+  return showModalBottomSheet<T>(
     context: context,
     isScrollControlled: true,
     showDragHandle: true,

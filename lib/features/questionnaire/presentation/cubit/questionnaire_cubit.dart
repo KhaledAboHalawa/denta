@@ -71,7 +71,8 @@ class QuestionnaireCubit extends Cubit<QuestionnaireState> {
   void _selectGovernorate(String value) =>
       _setInfo(state.verificationInfo.copyWith(governorate: value));
 
-  void _selectGender(Gender gender) => _setInfo(state.verificationInfo.copyWith(gender: gender));
+  void _selectGender(Gender gender) =>
+      _setInfo(state.verificationInfo.copyWith(gender: gender));
 
   void _setIdCard(String? path) => _setInfo(
     state.verificationInfo.copyWith(
