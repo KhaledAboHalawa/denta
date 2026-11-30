@@ -32,58 +32,54 @@ class PendingMatchesDataSource {
 const _searching = 'searching_for_patients';
 const _needsAdjustments = 'needs_adjustments';
 
-const List<Map<String, dynamic>> _mockMatches = [];
-
-
-
-//  [
-//   {
-//     'id': '1',
-//     'title': 'Composite Restoration',
-//     'location': 'Alexandria, Egypt',
-//     'requestedAt': '2026-10-08',
-//     'status': _searching,
-//   },
-//   {
-//     'id': '2',
-//     'title': 'Amalgam Restoration',
-//     'location': 'Alexandria, Egypt',
-//     'requestedAt': '2026-10-08',
-//     'status': _needsAdjustments,
-//   },
-//   {
-//     'id': '3',
-//     'title': 'Complete Denture',
-//     'location': 'Alexandria, Egypt',
-//     'requestedAt': '2026-10-08',
-//     'status': _searching,
-//   },
-//   {
-//     'id': '4',
-//     'title': 'Fluoride Application',
-//     'location': 'Alexandria, Egypt',
-//     'requestedAt': '2026-10-08',
-//     'status': _searching,
-//   },
-//   {
-//     'id': '5',
-//     'title': 'Simple Tooth Extraction',
-//     'location': 'Alexandria, Egypt',
-//     'requestedAt': '2026-10-08',
-//     'status': _needsAdjustments,
-//   },
-//   {
-//     'id': '6',
-//     'title': 'Pediatric Dental Treatment',
-//     'location': 'Alexandria, Egypt',
-//     'requestedAt': '2026-10-08',
-//     'status': _searching,
-//   },
-//   {
-//     'id': '7',
-//     'title': 'Surgical Tooth Extraction',
-//     'location': 'Alexandria, Egypt',
-//     'requestedAt': '2026-10-08',
-//     'status': _needsAdjustments,
-//   },
-// ];
+const List<Map<String, dynamic>> _mockMatches = [
+  {
+    'id': '1',
+    'title': 'Composite Restoration',
+    'location': 'Alexandria, Egypt',
+    'requestedAt': '2026-10-08',
+    'status': _searching,
+  },
+  {
+    'id': '2',
+    'title': 'Amalgam Restoration',
+    'location': 'Alexandria, Egypt',
+    'requestedAt': '2026-10-08',
+    'status': _needsAdjustments,
+  },
+  {
+    'id': '3',
+    'title': 'Complete Denture',
+    'location': 'Alexandria, Egypt',
+    'requestedAt': '2026-10-08',
+    'status': _searching,
+  },
+  {
+    'id': '4',
+    'title': 'Fluoride Application',
+    'location': 'Alexandria, Egypt',
+    'requestedAt': '2026-10-08',
+    'status': _searching,
+  },
+  {
+    'id': '5',
+    'title': 'Simple Tooth Extraction',
+    'location': 'Alexandria, Egypt',
+    'requestedAt': '2026-10-08',
+    'status': _needsAdjustments,
+  },
+  {
+    'id': '6',
+    'title': 'Pediatric Dental Treatment',
+    'location': 'Alexandria, Egypt',
+    'requestedAt': '2026-10-08',
+    'status': _searching,
+  },
+  {
+    'id': '7',
+    'title': 'Surgical Tooth Extraction',
+    'location': 'Alexandria, Egypt',
+    'requestedAt': '2026-10-08',
+    'status': _needsAdjustments,
+  },
+];
