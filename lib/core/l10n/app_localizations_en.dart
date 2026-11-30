@@ -669,4 +669,106 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get navProfile => 'Profile';
+
+  @override
+  String get male => 'Male';
+
+  @override
+  String get female => 'Female';
+
+  @override
+  String get gender => 'Gender';
+
+  @override
+  String get currentActiveCase => 'Current Active Case';
+
+  @override
+  String visitProgress(int current, int total) {
+    return 'Visit $current of $total';
+  }
+
+  @override
+  String patientLabel(String name) {
+    return 'Patient: $name';
+  }
+
+  @override
+  String get caseProgress => 'Case progress';
+
+  @override
+  String get logSession => 'Log Session';
+
+  @override
+  String get homeGreeting => 'Hello,';
+
+  @override
+  String get titleDoctor => 'Dr.';
+
+  @override
+  String get titleMr => 'Mr.';
+
+  @override
+  String get titleMrs => 'Mrs.';
+
+  @override
+  String get firstCaseTitle => 'Let’s Find Your First Case!';
+
+  @override
+  String get firstCaseSubtitle =>
+      'Set your clinical requirements, and we’ll match you with a patient who fits your case';
+
+  @override
+  String get requestFirstCase => 'Request Your First Case';
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get viewAll => 'View All';
+
+  @override
+  String get requestNewCase => 'Request New Case';
+
+  @override
+  String get pendingMatchesTitle => 'Pending Matches';
+
+  @override
+  String get pendingMatchSearching => 'Searching For Patients';
+
+  @override
+  String get pendingMatchNeedsAdjustments => 'Needs Adjustments';
+
+  @override
+  String requestedOn(String date) {
+    return 'Requested on $date';
+  }
+
+  @override
+  String get pendingMatchesLoadFailed =>
+      'Couldn\'t load pending matches. Tap to retry.';
+
+  @override
+  String get pendingMatchesEmpty => 'No pending matches yet.';
+
+  @override
+  String get matchDetailsTitle => 'Case Details';
+
+  @override
+  String get editMatchTitle => 'Edit Case Request';
+
+  @override
+  String get howItWorksTitle => 'How It Works';
+
+  @override
+  String get howItWorksRequestCase => 'Request a case';
+
+  @override
+  String get howItWorksGetMatched => 'Get matched';
+
+  @override
+  String get howItWorksMeetPatient => 'Meet your patient';
+
+  @override
+  String get activeCasesLoadFailed =>
+      'Couldn\'t load active cases. Tap to retry.';
 }

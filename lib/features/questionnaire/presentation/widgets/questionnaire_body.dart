@@ -5,7 +5,7 @@ import 'package:denta/features/questionnaire/presentation/cubit/questionnaire_cu
 import 'package:denta/features/questionnaire/presentation/widgets/profile_extras_form.dart';
 import 'package:denta/features/questionnaire/presentation/widgets/step_progress_header.dart';
 import 'package:denta/features/questionnaire/presentation/widgets/verification_info_form.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
@@ -33,9 +33,7 @@ class QuestionnaireBody extends StatelessWidget {
           _showError(context, state.step2Response.error);
         }
         if (state.step2Response.isSuccess) {
-          // TODO: send the user to the real next destination once it exists
-          // (home / "verification pending" screen).
-          context.goNamed(RoutePaths.signInPath);
+          context.goNamed(RoutePaths.mainPath);
         }
       },
       child: GestureDetector(

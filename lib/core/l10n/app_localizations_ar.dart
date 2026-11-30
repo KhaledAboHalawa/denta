@@ -669,4 +669,106 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get navProfile => 'الملف الشخصي';
+
+  @override
+  String get male => 'ذكر';
+
+  @override
+  String get female => 'انثى';
+
+  @override
+  String get gender => 'النوع';
+
+  @override
+  String get currentActiveCase => 'الحالة النشطة حاليًا';
+
+  @override
+  String visitProgress(int current, int total) {
+    return 'الزيارة $current من $total';
+  }
+
+  @override
+  String patientLabel(String name) {
+    return 'المريض: $name';
+  }
+
+  @override
+  String get caseProgress => 'تقدم الحالة';
+
+  @override
+  String get logSession => 'تسجيل الجلسة';
+
+  @override
+  String get homeGreeting => 'مرحبًا،';
+
+  @override
+  String get titleDoctor => 'د.';
+
+  @override
+  String get titleMr => 'السيد';
+
+  @override
+  String get titleMrs => 'السيدة';
+
+  @override
+  String get firstCaseTitle => 'لنبحث عن حالتك الأولى!';
+
+  @override
+  String get firstCaseSubtitle =>
+      'حدد متطلباتك السريرية وسنطابقك مع مريض مناسب لحالتك';
+
+  @override
+  String get requestFirstCase => 'اطلب حالتك الأولى';
+
+  @override
+  String get edit => 'تعديل';
+
+  @override
+  String get viewAll => 'عرض الكل';
+
+  @override
+  String get requestNewCase => 'طلب حالة جديدة';
+
+  @override
+  String get pendingMatchesTitle => 'المطابقات المعلقة';
+
+  @override
+  String get pendingMatchSearching => 'جارٍ البحث عن مرضى';
+
+  @override
+  String get pendingMatchNeedsAdjustments => 'تحتاج تعديلات';
+
+  @override
+  String requestedOn(String date) {
+    return 'تم الطلب في $date';
+  }
+
+  @override
+  String get pendingMatchesLoadFailed =>
+      'تعذّر تحميل المطابقات المعلقة. اضغط لإعادة المحاولة.';
+
+  @override
+  String get pendingMatchesEmpty => 'لا توجد مطابقات معلقة حتى الآن.';
+
+  @override
+  String get matchDetailsTitle => 'تفاصيل الحالة';
+
+  @override
+  String get editMatchTitle => 'تعديل طلب الحالة';
+
+  @override
+  String get howItWorksTitle => 'كيف يعمل';
+
+  @override
+  String get howItWorksRequestCase => 'اطلب حالة';
+
+  @override
+  String get howItWorksGetMatched => 'احصل على مطابقة';
+
+  @override
+  String get howItWorksMeetPatient => 'قابل مريضك';
+
+  @override
+  String get activeCasesLoadFailed =>
+      'تعذّر تحميل الحالات النشطة. اضغط لإعادة المحاولة.';
 }

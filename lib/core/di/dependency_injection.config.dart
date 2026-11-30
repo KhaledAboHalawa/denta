@@ -15,6 +15,16 @@ import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:shared_preferences/shared_preferences.dart' as _i460;
 
+import '../../features/active_cases/data/datasources/active_cases_data_source.dart'
+    as _i663;
+import '../../features/active_cases/data/repositories/active_cases_repo_impl.dart'
+    as _i364;
+import '../../features/active_cases/domain/repositories/active_cases_repo.dart'
+    as _i277;
+import '../../features/active_cases/domain/usecases/get_active_cases_use_case.dart'
+    as _i724;
+import '../../features/active_cases/presentation/cubit/active_cases_cubit.dart'
+    as _i987;
 import '../../features/forgot_password/presentation/bloc/forgot_password_bloc.dart'
     as _i161;
 import '../../features/notifications/data/datasources/notifications_local_data_source.dart'
@@ -43,6 +53,16 @@ import '../../features/onboarding/domain/use_case/save_onboarding_completion_use
     as _i551;
 import '../../features/onboarding/presentation/cubit/onboarding_cubit.dart'
     as _i807;
+import '../../features/pending_matches/data/datasources/pending_matches_data_source.dart'
+    as _i294;
+import '../../features/pending_matches/data/repositories/pending_matches_repo_impl.dart'
+    as _i33;
+import '../../features/pending_matches/domain/repositories/pending_matches_repo.dart'
+    as _i489;
+import '../../features/pending_matches/domain/usecases/get_pending_matches_use_case.dart'
+    as _i894;
+import '../../features/pending_matches/presentation/cubit/pending_matches_cubit.dart'
+    as _i193;
 import '../../features/questionnaire/data/datasources/questionnaire_data_source.dart'
     as _i945;
 import '../../features/questionnaire/data/repositories/questionnaire_repo_impl.dart'
@@ -61,8 +81,7 @@ import '../../features/register/data/datasources/register_data_source.dart'
     as _i477;
 import '../../features/register/data/repositories/register_repo_impl.dart'
     as _i200;
-import '../../features/register/domain/repositories/register_repo.dart'
-    as _i250;
+import '../../features/register/domain/repository/register_repo.dart' as _i837;
 import '../../features/register/domain/usecases/register_use_case.dart'
     as _i441;
 import '../../features/register/presentation/bloc/register_bloc.dart' as _i771;
@@ -85,17 +104,28 @@ extension GetItInjectableX on _i174.GetIt {
       preResolve: true,
     );
     gh.lazySingleton<_i361.Dio>(() => registerModule.dio());
+    gh.lazySingleton<_i663.ActiveCasesDataSource>(
+      () => _i663.ActiveCasesDataSource(),
+    );
     gh.lazySingleton<_i161.ForgotPasswordCubit>(
       () => _i161.ForgotPasswordCubit(),
     );
     gh.lazySingleton<_i1034.NotificationsLocalDataSource>(
       () => _i1034.NotificationsLocalDataSource(),
     );
+    gh.lazySingleton<_i294.PendingMatchesDataSource>(
+      () => _i294.PendingMatchesDataSource(),
+    );
     gh.lazySingleton<_i640.SignInCubit>(() => _i640.SignInCubit());
     gh.factory<String>(() => registerModule.baseUrl, instanceName: 'BaseUrl');
     gh.lazySingleton<_i563.NotificationsRepository>(
       () => _i201.NotificationsRepositoryImpl(
         localDataSource: gh<_i1034.NotificationsLocalDataSource>(),
+      ),
+    );
+    gh.lazySingleton<_i489.PendingMatchesRepo>(
+      () => _i33.PendingMatchesRepoImpl(
+        pendingMatchesDataSource: gh<_i294.PendingMatchesDataSource>(),
       ),
     );
     gh.lazySingleton<_i945.QuestionnaireDataSource>(
@@ -129,6 +159,11 @@ extension GetItInjectableX on _i174.GetIt {
         repository: gh<_i563.NotificationsRepository>(),
       ),
     );
+    gh.lazySingleton<_i837.RegisterRepo>(
+      () => _i200.RegisterRepoImpl(
+        registerDataSource: gh<_i477.RegisterDataSource>(),
+      ),
+    );
     gh.lazySingleton<_i960.LocaleCubit>(
       () => _i960.LocaleCubit(gh<_i460.SharedPreferences>()),
     );
@@ -140,9 +175,9 @@ extension GetItInjectableX on _i174.GetIt {
         sharedPreferences: gh<_i460.SharedPreferences>(),
       ),
     );
-    gh.lazySingleton<_i250.RegisterRepo>(
-      () => _i200.RegisterRepoImpl(
-        registerDataSource: gh<_i477.RegisterDataSource>(),
+    gh.lazySingleton<_i277.ActiveCasesRepo>(
+      () => _i364.ActiveCasesRepoImpl(
+        activeCasesDataSource: gh<_i663.ActiveCasesDataSource>(),
       ),
     );
     gh.lazySingleton<_i1041.NotificationsCubit>(
@@ -152,9 +187,6 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i736.MarkAllNotificationsReadUseCase>(),
         gh<_i1005.DeleteNotificationUseCase>(),
       ),
-    );
-    gh.lazySingleton<_i441.RegisterUseCase>(
-      () => _i441.RegisterUseCase(registerRepo: gh<_i250.RegisterRepo>()),
     );
     gh.lazySingleton<_i920.GetUniversitiesUseCase>(
       () => _i920.GetUniversitiesUseCase(
@@ -170,6 +202,17 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i672.SubmitVerificationInfoUseCase(
         questionnaireRepo: gh<_i1006.QuestionnaireRepo>(),
       ),
+    );
+    gh.lazySingleton<_i894.GetPendingMatchesUseCase>(
+      () => _i894.GetPendingMatchesUseCase(
+        pendingMatchesRepo: gh<_i489.PendingMatchesRepo>(),
+      ),
+    );
+    gh.factory<_i193.PendingMatchesCubit>(
+      () => _i193.PendingMatchesCubit(gh<_i894.GetPendingMatchesUseCase>()),
+    );
+    gh.lazySingleton<_i441.RegisterUseCase>(
+      () => _i441.RegisterUseCase(registerRepo: gh<_i837.RegisterRepo>()),
     );
     gh.factory<_i876.QuestionnaireCubit>(
       () => _i876.QuestionnaireCubit(
@@ -201,6 +244,14 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i527.OnboardingRepoImpl(
         onboardingDataSource: gh<_i304.OnboardingDataSource>(),
       ),
+    );
+    gh.lazySingleton<_i724.GetActiveCasesUseCase>(
+      () => _i724.GetActiveCasesUseCase(
+        activeCasesRepo: gh<_i277.ActiveCasesRepo>(),
+      ),
+    );
+    gh.factory<_i987.ActiveCasesCubit>(
+      () => _i987.ActiveCasesCubit(gh<_i724.GetActiveCasesUseCase>()),
     );
     return this;
   }

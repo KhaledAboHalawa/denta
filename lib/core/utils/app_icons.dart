@@ -30,4 +30,17 @@ class AppIcons {
   static const String profile = "assets/icons/profile_icon.svg";
   static const String notification = "assets/icons/notification_icon.svg";
   static const String marketPlace = "assets/icons/store_icon.svg";
+  static const String mapPin = "assets/icons/map-pin.svg";
+  static const String calendarRange = "assets/icons/calendar-range.svg";
+  static const String settings = "assets/icons/settings.svg";
+  static const String emptyCaseTooth = "assets/icons/empty_case_tooth.svg";
+  static const String emptyCaseWaveArrow =
+      "assets/icons/empty_case_wave_arrow.svg";
+  static const String emptyCasePin = "assets/icons/empty_case_pin.svg";
+  static const String search = "assets/icons/search.svg";
+  static const String alertCircle = "assets/icons/alert-circle.svg";
+  static const String arrowRight = "assets/icons/arrow-right.svg";
+  static const String newspaper = "assets/icons/newspaper.svg";
+  static const String sparkles = "assets/icons/sparkles.svg";
+  static const String users = "assets/icons/users.svg";
 }

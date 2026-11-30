@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 abstract final class AppPalette {
   // Brand
@@ -22,8 +22,27 @@ abstract final class AppPalette {
   static const Color inputFill = Color(0xFFF7F7F9);
   static const Color primaryLight = Color(0xFFE4E5FA);
   static const Color secondaryLight = Color(0xFFF1F2FF);
-  static const Color primaryBorder = Color(0xFFC8C8F4);
+  static const Color secondaryHover = Color(0xFFBEC0E6);
+  static const Color primaryActive = Color(0xFFC8C8F4);
   static const Color infoDark = Color(0xFF7890A0);
+  static const Color glassLight = Color(0xFFEDF1F3);
+  static const Color warningLight = Color(0xFFFEEBBB);
+  static const Color warningDark = Color(0xFFBC8F1B);
+
+  // Gradients
+  static const LinearGradient dentaGradient = LinearGradient(
+    begin: Alignment(-0.85, -0.55),
+    end: Alignment(0.85, 0.55),
+    colors: [
+      Color(0xFF5E5FE8),
+      Color(0xFF4A4BC6),
+      Color(0xFF4647BD),
+      Color(0xFF4344B3),
+      Color(0xFF3C3DA2),
+      Color(0xFF222375),
+    ],
+    stops: [0.0304, 0.1045, 0.1719, 0.2394, 0.4987, 0.8515],
+  );
 }
 
 @immutable
@@ -45,8 +64,13 @@ class AppColorsExtension extends ThemeExtension<AppColorsExtension> {
     required this.inputFill,
     required this.primaryLight,
     required this.secondaryLight,
-    required this.primaryBorder,
+    required this.secondaryHover,
+    required this.primaryActive,
     required this.infoDark,
+    required this.glassLight,
+    required this.warningLight,
+    required this.warningDark,
+    required this.dentaGradient,
   });
 
   // Brand
@@ -70,8 +94,15 @@ class AppColorsExtension extends ThemeExtension<AppColorsExtension> {
   final Color inputFill;
   final Color primaryLight;
   final Color secondaryLight;
-  final Color primaryBorder;
+  final Color secondaryHover;
+  final Color primaryActive;
   final Color infoDark;
+  final Color glassLight;
+  final Color warningLight;
+  final Color warningDark;
+
+  // Gradients
+  final LinearGradient dentaGradient;
 
   static const light = AppColorsExtension(
     primary: AppPalette.primary,
@@ -90,8 +121,13 @@ class AppColorsExtension extends ThemeExtension<AppColorsExtension> {
     inputFill: AppPalette.inputFill,
     primaryLight: AppPalette.primaryLight,
     secondaryLight: AppPalette.secondaryLight,
-    primaryBorder: AppPalette.primaryBorder,
+    secondaryHover: AppPalette.secondaryHover,
+    primaryActive: AppPalette.primaryActive,
     infoDark: AppPalette.infoDark,
+    glassLight: AppPalette.glassLight,
+    warningLight: AppPalette.warningLight,
+    warningDark: AppPalette.warningDark,
+    dentaGradient: AppPalette.dentaGradient,
   );
 
   static const dark = AppColorsExtension(
@@ -103,16 +139,21 @@ class AppColorsExtension extends ThemeExtension<AppColorsExtension> {
     warning: AppPalette.warning,
     info: AppPalette.info,
     white: AppPalette.white,
-    background: AppPalette.background,
-    textMain: AppPalette.textMain,
+    background: AppPalette.accent,
+    textMain: AppPalette.white,
     infoHover: AppPalette.infoHover,
     infoLight: AppPalette.infoLight,
     textLight: AppPalette.textLight,
     inputFill: Color(0xFF252B40),
     primaryLight: AppPalette.primaryLight,
     secondaryLight: AppPalette.secondaryLight,
-    primaryBorder: AppPalette.primaryBorder,
+    secondaryHover: AppPalette.secondaryHover,
+    primaryActive: AppPalette.primaryActive,
     infoDark: AppPalette.infoDark,
+    glassLight: AppPalette.glassLight,
+    warningLight: AppPalette.warningLight,
+    warningDark: AppPalette.warningDark,
+    dentaGradient: AppPalette.dentaGradient,
   );
 
   @override
@@ -133,8 +174,13 @@ class AppColorsExtension extends ThemeExtension<AppColorsExtension> {
     Color? inputFill,
     Color? primaryLight,
     Color? secondaryLight,
-    Color? primaryBorder,
+    Color? secondaryHover,
+    Color? primaryActive,
     Color? infoDark,
+    Color? glassLight,
+    Color? warningLight,
+    Color? warningDark,
+    LinearGradient? dentaGradient,
   }) {
     return AppColorsExtension(
       primary: primary ?? this.primary,
@@ -153,8 +199,13 @@ class AppColorsExtension extends ThemeExtension<AppColorsExtension> {
       inputFill: inputFill ?? this.inputFill,
       primaryLight: primaryLight ?? this.primaryLight,
       secondaryLight: secondaryLight ?? this.secondaryLight,
-      primaryBorder: primaryBorder ?? this.primaryBorder,
+      secondaryHover: secondaryHover ?? this.secondaryHover,
+      primaryActive: primaryActive ?? this.primaryActive,
       infoDark: infoDark ?? this.infoDark,
+      glassLight: glassLight ?? this.glassLight,
+      warningLight: warningLight ?? this.warningLight,
+      warningDark: warningDark ?? this.warningDark,
+      dentaGradient: dentaGradient ?? this.dentaGradient,
     );
   }
 
@@ -182,8 +233,17 @@ class AppColorsExtension extends ThemeExtension<AppColorsExtension> {
       inputFill: Color.lerp(inputFill, other.inputFill, t)!,
       primaryLight: Color.lerp(primaryLight, other.primaryLight, t)!,
       secondaryLight: Color.lerp(secondaryLight, other.secondaryLight, t)!,
-      primaryBorder: Color.lerp(primaryBorder, other.primaryBorder, t)!,
+      secondaryHover: Color.lerp(secondaryHover, other.secondaryHover, t)!,
+      primaryActive: Color.lerp(primaryActive, other.primaryActive, t)!,
       infoDark: Color.lerp(infoDark, other.infoDark, t)!,
+      glassLight: Color.lerp(glassLight, other.glassLight, t)!,
+      warningLight: Color.lerp(warningLight, other.warningLight, t)!,
+      warningDark: Color.lerp(warningDark, other.warningDark, t)!,
+      dentaGradient: LinearGradient.lerp(
+        dentaGradient,
+        other.dentaGradient,
+        t,
+      )!,
     );
   }
 }

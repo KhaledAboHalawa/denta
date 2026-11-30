@@ -4,7 +4,7 @@ import 'package:denta/core/l10n/app_localizations.dart';
 import 'package:denta/core/theme/app_colors.dart';
 import 'package:denta/core/theme/app_typography.dart';
 import 'package:denta/core/utils/app_icons.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../utils/app_helper.dart';
@@ -46,7 +46,7 @@ class AvatarPicker extends StatelessWidget {
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     color: colors.secondaryLight,
-                    border: Border.all(color: colors.primaryBorder, width: 0.6),
+                    border: Border.all(color: colors.primaryActive, width: 0.6),
                     image: photo == null
                         ? null
                         : DecorationImage(
