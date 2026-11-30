@@ -37,10 +37,11 @@ class _FakeRepo implements PendingMatchesRepo {
 void main() {
   late _FakeRepo repo;
   late PendingMatchesCubit cubit;
-
   setUp(() {
     repo = _FakeRepo();
-    cubit = PendingMatchesCubit(GetPendingMatchesUseCase(pendingMatchesRepo: repo));
+    cubit = PendingMatchesCubit(
+      GetPendingMatchesUseCase(pendingMatchesRepo: repo),
+    );
   });
 
   tearDown(() => cubit.close());
