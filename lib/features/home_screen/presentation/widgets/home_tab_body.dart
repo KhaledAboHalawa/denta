@@ -8,6 +8,7 @@ import '../../../active_cases/presentation/cubit/active_cases_cubit.dart';
 import '../../../active_cases/presentation/widgets/active_cases_retry.dart';
 import '../../../pending_matches/presentation/widgets/pending_matches_section.dart';
 import '../../../questionnaire/domain/entities/verification_info_params.dart';
+import '../../../request_case/presentation/utils/request_case_navigation.dart';
 import '../../../user_role_selection/presentation/widgets/role_selection_section.dart';
 import '../../../active_cases/presentation/widgets/active_cases_widget.dart';
 import 'home_header.dart';
@@ -58,7 +59,7 @@ class _HomeTabContent extends StatelessWidget {
               }
               return ActiveCasesWidget(
                 cases: state.cases.data ?? [],
-                onRequestCase: () {},
+                onRequestCase: () => context.openRequestCase(),
                 isLoading: !state.cases.isSuccess,
               );
             },

@@ -85,6 +85,26 @@ import '../../features/register/domain/repository/register_repo.dart' as _i837;
 import '../../features/register/domain/usecases/register_use_case.dart'
     as _i441;
 import '../../features/register/presentation/bloc/register_bloc.dart' as _i771;
+import '../../features/request_case/data/datasources/request_case_data_source.dart'
+    as _i243;
+import '../../features/request_case/data/repositories/request_case_repo_impl.dart'
+    as _i222;
+import '../../features/request_case/domain/repositories/request_case_repo.dart'
+    as _i772;
+import '../../features/request_case/domain/usecases/add_case_photos_use_case.dart'
+    as _i764;
+import '../../features/request_case/domain/usecases/add_keyword_use_case.dart'
+    as _i939;
+import '../../features/request_case/domain/usecases/add_patient_question_use_case.dart'
+    as _i102;
+import '../../features/request_case/domain/usecases/get_case_types_use_case.dart'
+    as _i444;
+import '../../features/request_case/domain/usecases/submit_case_request_use_case.dart'
+    as _i327;
+import '../../features/request_case/domain/usecases/validate_case_request_use_case.dart'
+    as _i561;
+import '../../features/request_case/presentation/cubit/request_case_cubit.dart'
+    as _i923;
 import '../../features/sign_in/presentation/bloc/sign_in_bloc.dart' as _i640;
 import '../localization/locale_cubit.dart' as _i960;
 import '../network/localizaton_interceptor.dart' as _i356;
@@ -115,6 +135,19 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.lazySingleton<_i294.PendingMatchesDataSource>(
       () => _i294.PendingMatchesDataSource(),
+    );
+    gh.lazySingleton<_i243.RequestCaseDataSource>(
+      () => _i243.RequestCaseDataSource(),
+    );
+    gh.lazySingleton<_i764.AddCasePhotosUseCase>(
+      () => _i764.AddCasePhotosUseCase(),
+    );
+    gh.lazySingleton<_i939.AddKeywordUseCase>(() => _i939.AddKeywordUseCase());
+    gh.lazySingleton<_i102.AddPatientQuestionUseCase>(
+      () => _i102.AddPatientQuestionUseCase(),
+    );
+    gh.lazySingleton<_i561.ValidateCaseRequestUseCase>(
+      () => _i561.ValidateCaseRequestUseCase(),
     );
     gh.lazySingleton<_i640.SignInCubit>(() => _i640.SignInCubit());
     gh.factory<String>(() => registerModule.baseUrl, instanceName: 'BaseUrl');
@@ -175,6 +208,11 @@ extension GetItInjectableX on _i174.GetIt {
         sharedPreferences: gh<_i460.SharedPreferences>(),
       ),
     );
+    gh.lazySingleton<_i772.RequestCaseRepo>(
+      () => _i222.RequestCaseRepoImpl(
+        requestCaseDataSource: gh<_i243.RequestCaseDataSource>(),
+      ),
+    );
     gh.lazySingleton<_i277.ActiveCasesRepo>(
       () => _i364.ActiveCasesRepoImpl(
         activeCasesDataSource: gh<_i663.ActiveCasesDataSource>(),
@@ -227,6 +265,16 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i356.LocalizatonInterceptor>(
       () => _i356.LocalizatonInterceptor(gh<_i960.LocaleCubit>()),
     );
+    gh.lazySingleton<_i444.GetCaseTypesUseCase>(
+      () => _i444.GetCaseTypesUseCase(
+        requestCaseRepo: gh<_i772.RequestCaseRepo>(),
+      ),
+    );
+    gh.lazySingleton<_i327.SubmitCaseRequestUseCase>(
+      () => _i327.SubmitCaseRequestUseCase(
+        requestCaseRepo: gh<_i772.RequestCaseRepo>(),
+      ),
+    );
     gh.lazySingleton<_i386.GetOnboardingStatusUseCase>(
       () => _i386.GetOnboardingStatusUseCase(
         onboardingDataSource: gh<_i304.OnboardingDataSource>(),
@@ -252,6 +300,16 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i987.ActiveCasesCubit>(
       () => _i987.ActiveCasesCubit(gh<_i724.GetActiveCasesUseCase>()),
+    );
+    gh.factory<_i923.RequestCaseCubit>(
+      () => _i923.RequestCaseCubit(
+        gh<_i444.GetCaseTypesUseCase>(),
+        gh<_i939.AddKeywordUseCase>(),
+        gh<_i102.AddPatientQuestionUseCase>(),
+        gh<_i764.AddCasePhotosUseCase>(),
+        gh<_i561.ValidateCaseRequestUseCase>(),
+        gh<_i327.SubmitCaseRequestUseCase>(),
+      ),
     );
     return this;
   }

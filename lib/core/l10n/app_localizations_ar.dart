@@ -771,4 +771,96 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get activeCasesLoadFailed =>
       'تعذّر تحميل الحالات النشطة. اضغط لإعادة المحاولة.';
+
+  @override
+  String get requestCaseCaseTypeLabel => 'نوع الحالة';
+
+  @override
+  String get requestCaseCaseTypeHint => 'ابحث عن نوع الحالة';
+
+  @override
+  String get requestCaseRequirementsLabel => 'المتطلبات';
+
+  @override
+  String get requestCaseRequirementsHint =>
+      'صف الحالة، مثل رقم السن ودرجة الخطورة وعمر المريض...';
+
+  @override
+  String get requestCaseKeywordsLabel => 'الكلمات المفتاحية';
+
+  @override
+  String get requestCaseKeywordsHint => 'اكتب كلمات مفتاحية تصف الحالة';
+
+  @override
+  String get requestCaseQuestionsLabel => 'أسئلة للمريض';
+
+  @override
+  String get requestCaseQuestionsHint => 'مثال: أين تشعر بالألم بالتحديد';
+
+  @override
+  String get requestCaseAdd => 'إضافة';
+
+  @override
+  String get requestCaseAvailabilityLabel => 'أوقات توفر المريض';
+
+  @override
+  String get requestCaseAvailabilityHint => 'اختر تاريخ البداية والنهاية';
+
+  @override
+  String get requestCaseClinicLabel => 'موقع العيادة';
+
+  @override
+  String get requestCaseClinicHint => 'اكتب اسم العيادة وعنوانها';
+
+  @override
+  String get requestCaseSupervisorLabel => 'الاسم الكامل للمشرف';
+
+  @override
+  String get requestCaseSupervisorHint => 'أدخل الاسم الكامل لمشرفك';
+
+  @override
+  String get requestCaseSupervisorHelper =>
+      'يظهر للمرضى ليعرفوا أن طبيب أسنان يشرف على الحالة.';
+
+  @override
+  String get requestCasePhotosLabel => 'حالات سابقة مشابهة';
+
+  @override
+  String get requestCasePhotosUpload => 'ارفع صور حالات مشابهة';
+
+  @override
+  String get requestCasePhotosNote =>
+      'ارفع فقط الصور التي لا يمكن التعرف فيها على المريض، أو التي وافق أصحابها.';
+
+  @override
+  String get requestCaseSubmit => 'إرسال الطلب';
+
+  @override
+  String get requestCaseRequiredError => 'هذا الحقل مطلوب';
+
+  @override
+  String get requestCaseLoadCaseTypesFailed =>
+      'تعذّر تحميل أنواع الحالات. اضغط لإعادة المحاولة.';
+
+  @override
+  String get requestCaseSubmitFailed => 'تعذّر إرسال طلبك. حاول مرة أخرى.';
+
+  @override
+  String get requestCaseSearchHint => 'بحث';
+
+  @override
+  String get requestCaseNoResults => 'لا توجد نتائج';
+
+  @override
+  String get requestSubmittedTitle => 'تم إرسال الطلب';
+
+  @override
+  String get requestSubmittedMessage =>
+      'نبحث عن مريض مناسب. سيصلك إشعار فور أن نجده.';
+
+  @override
+  String get requestSubmittedBackToHome => 'العودة إلى الرئيسية';
+
+  @override
+  String get requestSubmittedViewPending => 'عرض المطابقات المعلقة';
 }

@@ -12,6 +12,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/widgets/custom_button.dart';
 import '../../domain/entities/pending_match_entity.dart';
+import '../../../request_case/presentation/utils/request_case_navigation.dart';
 import '../cubit/pending_matches_cubit.dart';
 import '../utils/pending_match_navigation.dart';
 import '../utils/pending_match_placeholders.dart';
@@ -228,8 +229,7 @@ class _Preview extends StatelessWidget {
                     isLoading: false,
                     height: _buttonHeight,
                     title: l10n.requestNewCase,
-                    // TODO: open the new case request flow once it exists.
-                    onPressed: () {},
+                    onPressed: () => context.openRequestCase(),
                   ),
                 ),
             ],
