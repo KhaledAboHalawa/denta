@@ -1,11 +1,12 @@
 import 'package:denta/core/theme/app_colors.dart';
 import 'package:denta/core/theme/app_typography.dart';
-import 'package:denta/core/utils/app_icons.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
-class FileChip extends StatelessWidget {
-  const FileChip({super.key, required this.label, required this.onRemove});
+import 'circle_close_button.dart';
+
+/// Chip with a label and a remove button (certification files, keywords).
+class RemovableChip extends StatelessWidget {
+  const RemovableChip({super.key, required this.label, required this.onRemove});
 
   final String label;
   final VoidCallback onRemove;
@@ -34,37 +35,6 @@ class FileChip extends StatelessWidget {
           const SizedBox(width: 4),
           CircleCloseButton(onTap: onRemove),
         ],
-      ),
-    );
-  }
-}
-
-/// Small round "x" used on chips and thumbnails.
-class CircleCloseButton extends StatelessWidget {
-  const CircleCloseButton({super.key, required this.onTap});
-
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.appColors;
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: onTap,
-      child: Container(
-        width: 20,
-        height: 20,
-        decoration: BoxDecoration(
-          color: colors.secondary,
-          shape: BoxShape.circle,
-        ),
-        alignment: Alignment.center,
-        child: SvgPicture.asset(
-          AppIcons.close,
-          width: 12,
-          height: 12,
-          colorFilter: ColorFilter.mode(colors.primary, BlendMode.srcIn),
-        ),
       ),
     );
   }

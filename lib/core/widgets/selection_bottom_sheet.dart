@@ -2,50 +2,61 @@ import 'package:denta/core/l10n/app_localizations.dart';
 import 'package:denta/core/theme/app_colors.dart';
 import 'package:denta/core/theme/app_typography.dart';
 import 'package:denta/core/widgets/custom_text_field.dart';
-import 'package:denta/features/request_case/domain/entities/case_type_entity.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Searchable list of case types. Returns the chosen one, or null.
-Future<CaseTypeEntity?> showCaseTypeSheet(
+class SelectionItem<T> {
+  final T value;
+  final String label;
+  const SelectionItem({required this.value, required this.label});
+}
+
+/// Searchable single-choice sheet. Returns the chosen value or null.
+Future<T?> showSelectionSheet<T>(
   BuildContext context, {
   required String title,
-  required List<CaseTypeEntity> caseTypes,
-  CaseTypeEntity? selected,
+  required List<SelectionItem<T>> items,
+  T? selected,
 }) {
-  return showModalBottomSheet<CaseTypeEntity>(
+  return showModalBottomSheet<T>(
     context: context,
     isScrollControlled: true,
     showDragHandle: true,
+    sheetAnimationStyle: const AnimationStyle(
+      curve: Curves.easeInOutCubicEmphasized,
+      duration: Duration(milliseconds: 1200),
+      reverseDuration: Duration(milliseconds: 800),
+      reverseCurve: Curves.easeInOutCubicEmphasized,
+    ),
     backgroundColor: context.appColors.background,
     builder: (_) =>
-        _CaseTypeSheet(title: title, caseTypes: caseTypes, selected: selected),
+        _SelectionSheet<T>(title: title, items: items, selected: selected),
   );
 }
 
-class _CaseTypeSheet extends StatefulWidget {
-  const _CaseTypeSheet({
+class _SelectionSheet<T> extends StatefulWidget {
+  const _SelectionSheet({
     required this.title,
-    required this.caseTypes,
+    required this.items,
     this.selected,
   });
 
   final String title;
-  final List<CaseTypeEntity> caseTypes;
-  final CaseTypeEntity? selected;
+  final List<SelectionItem<T>> items;
+  final T? selected;
 
   @override
-  State<_CaseTypeSheet> createState() => _CaseTypeSheetState();
+  State<_SelectionSheet<T>> createState() => _SelectionSheetState<T>();
 }
 
-class _CaseTypeSheetState extends State<_CaseTypeSheet> {
+class _SelectionSheetState<T> extends State<_SelectionSheet<T>> {
   String _query = '';
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final colors = context.appColors;
-    final filtered = widget.caseTypes
-        .where((e) => e.name.toLowerCase().contains(_query.toLowerCase()))
+    final filtered = widget.items
+        .where((e) => e.label.toLowerCase().contains(_query.toLowerCase()))
         .toList();
 
     return Padding(
@@ -68,7 +79,7 @@ class _CaseTypeSheetState extends State<_CaseTypeSheet> {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: CustomTextField(
-                hint: l10n.requestCaseSearchHint,
+                hint: l10n.selectionSheetSearchHint,
                 onChange: (value) => setState(() => _query = value),
                 prefixIcon: Icons.search,
               ),
@@ -80,7 +91,7 @@ class _CaseTypeSheetState extends State<_CaseTypeSheet> {
                       padding: const EdgeInsets.all(24),
                       child: Center(
                         child: Text(
-                          l10n.requestCaseNoResults,
+                          l10n.selectionSheetNoResults,
                           style: context.text.captionDefault,
                         ),
                       ),
@@ -90,14 +101,14 @@ class _CaseTypeSheetState extends State<_CaseTypeSheet> {
                       itemCount: filtered.length,
                       itemBuilder: (context, index) {
                         final item = filtered[index];
-                        final isSelected = item == widget.selected;
+                        final isSelected = item.value == widget.selected;
                         return ListTile(
                           selected: isSelected,
                           contentPadding: const EdgeInsets.symmetric(
                             horizontal: 20,
                           ),
                           title: Text(
-                            item.name,
+                            item.label,
                             style: context.text.bodyDefault.copyWith(
                               color: isSelected ? colors.primary : null,
                             ),
@@ -105,7 +116,7 @@ class _CaseTypeSheetState extends State<_CaseTypeSheet> {
                           trailing: isSelected
                               ? Icon(Icons.check_rounded, color: colors.primary)
                               : null,
-                          onTap: () => Navigator.of(context).pop(item),
+                          onTap: () => Navigator.of(context).pop(item.value),
                         );
                       },
                     ),

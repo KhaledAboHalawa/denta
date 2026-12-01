@@ -2,9 +2,12 @@ import 'package:denta/core/l10n/app_localizations.dart';
 import 'package:denta/core/utils/app_icons.dart';
 import 'package:denta/core/utils/media_picker.dart';
 import 'package:denta/core/widgets/custom_button.dart';
+import 'package:denta/core/widgets/removable_chip.dart';
+import 'package:denta/core/widgets/selection_bottom_sheet.dart';
 import 'package:denta/core/widgets/selector_field.dart';
 import 'package:denta/features/request_case/domain/entities/case_request_field.dart';
 import 'package:denta/features/request_case/domain/entities/case_request_limits.dart';
+import 'package:denta/features/request_case/domain/entities/case_type_entity.dart';
 import 'package:denta/features/request_case/presentation/cubit/request_case_cubit.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
@@ -14,8 +17,7 @@ import 'add_item_field.dart';
 import 'case_photos_section.dart';
 import 'case_tap_field.dart';
 import 'case_text_field.dart';
-import 'case_type_sheet.dart';
-import 'removable_chips.dart';
+import 'question_chip.dart';
 
 class RequestCaseForm extends StatefulWidget {
   const RequestCaseForm({super.key});
@@ -29,7 +31,18 @@ class _RequestCaseFormState extends State<RequestCaseForm> {
 
   // Flutter gives focus back to the last field when a sheet or dialog closes,
   // which would reopen the keyboard.
-  void _dismissKeyboard() => FocusManager.instance.primaryFocus?.unfocus();
+  Future<void> _dismissKeyboard() async {
+    FocusManager.instance.primaryFocus?.unfocus();
+    final view = View.of(context);
+    if (view.viewInsets.bottom == 0) return;
+
+    // استنى لحد ما الكيبورد تقفل، بحد أقصى حوالي نص ثانية كأمان
+    var frames = 0;
+    while (mounted && view.viewInsets.bottom > 0 && frames < 30) {
+      await WidgetsBinding.instance.endOfFrame;
+      frames++;
+    }
+  }
 
   Future<void> _pickCaseType(RequestCaseState state) async {
     final caseTypes = state.caseTypes;
@@ -39,12 +52,15 @@ class _RequestCaseFormState extends State<RequestCaseForm> {
       return;
     }
 
-    _dismissKeyboard();
+    await _dismissKeyboard();
+    if (!mounted) return;
     final l10n = AppLocalizations.of(context)!;
-    final picked = await showCaseTypeSheet(
+    final picked = await showSelectionSheet<CaseTypeEntity>(
       context,
       title: l10n.requestCaseCaseTypeLabel,
-      caseTypes: caseTypes.data ?? [],
+      items: (caseTypes.data ?? [])
+          .map((type) => SelectionItem(value: type, label: type.name))
+          .toList(),
       selected: state.params.caseType,
     );
     if (picked != null) {
@@ -53,7 +69,8 @@ class _RequestCaseFormState extends State<RequestCaseForm> {
   }
 
   Future<void> _pickAvailability(RequestCaseState state) async {
-    _dismissKeyboard();
+    await _dismissKeyboard();
+    if (!mounted) return;
     final l10n = AppLocalizations.of(context)!;
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
@@ -77,13 +94,15 @@ class _RequestCaseFormState extends State<RequestCaseForm> {
   }
 
   Future<void> _pickPhotos() async {
-    _dismissKeyboard();
+    await _dismissKeyboard();
+    if (!mounted) return;
     final paths = await MediaPicker.pickImages();
     if (paths.isNotEmpty) _cubit.doIntent(RequestCaseAddPhotosEvent(paths));
   }
 
-  void _submit() {
-    _dismissKeyboard();
+  void _submit() async {
+    await _dismissKeyboard();
+    if (!mounted) return;
     _cubit.doIntent(const RequestCaseSubmitEvent());
   }
 
@@ -151,7 +170,7 @@ class _RequestCaseFormState extends State<RequestCaseForm> {
                         runSpacing: 10,
                         children: [
                           for (final keyword in params.keywords)
-                            KeywordChip(
+                            RemovableChip(
                               label: keyword,
                               onRemove: () => _cubit.doIntent(
                                 RequestCaseRemoveKeywordEvent(keyword),

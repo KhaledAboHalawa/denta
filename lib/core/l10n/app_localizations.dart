@@ -1094,17 +1094,17 @@ abstract class AppLocalizations {
   /// **'Next Step'**
   String get questionnaireNextStep;
 
-  /// No description provided for @questionnaireSearchHint.
+  /// No description provided for @selectionSheetSearchHint.
   ///
   /// In en, this message translates to:
   /// **'Search'**
-  String get questionnaireSearchHint;
+  String get selectionSheetSearchHint;
 
-  /// No description provided for @questionnaireNoResults.
+  /// No description provided for @selectionSheetNoResults.
   ///
   /// In en, this message translates to:
   /// **'No results found'**
-  String get questionnaireNoResults;
+  String get selectionSheetNoResults;
 
   /// No description provided for @questionnaireLoadUniversitiesFailed.
   ///
@@ -1567,18 +1567,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t send your request. Please try again.'**
   String get requestCaseSubmitFailed;
-
-  /// No description provided for @requestCaseSearchHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Search'**
-  String get requestCaseSearchHint;
-
-  /// No description provided for @requestCaseNoResults.
-  ///
-  /// In en, this message translates to:
-  /// **'No results found'**
-  String get requestCaseNoResults;
 
   /// No description provided for @requestSubmittedTitle.
   ///

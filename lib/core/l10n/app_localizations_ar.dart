@@ -589,10 +589,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get questionnaireNextStep => 'الخطوة التالية';
 
   @override
-  String get questionnaireSearchHint => 'بحث';
+  String get selectionSheetSearchHint => 'بحث';
 
   @override
-  String get questionnaireNoResults => 'لا توجد نتائج';
+  String get selectionSheetNoResults => 'لا توجد نتائج';
 
   @override
   String get questionnaireLoadUniversitiesFailed =>
@@ -844,12 +844,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get requestCaseSubmitFailed => 'تعذّر إرسال طلبك. حاول مرة أخرى.';
-
-  @override
-  String get requestCaseSearchHint => 'بحث';
-
-  @override
-  String get requestCaseNoResults => 'لا توجد نتائج';
 
   @override
   String get requestSubmittedTitle => 'تم إرسال الطلب';
