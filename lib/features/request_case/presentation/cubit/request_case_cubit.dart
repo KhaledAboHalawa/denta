@@ -2,9 +2,7 @@ import 'package:denta/core/config/base_state/base_state.dart';
 import 'package:denta/features/request_case/domain/entities/case_request_field.dart';
 import 'package:denta/features/request_case/domain/entities/case_type_entity.dart';
 import 'package:denta/features/request_case/domain/entities/request_case_params.dart';
-import 'package:denta/features/request_case/domain/usecases/add_case_photos_use_case.dart';
-import 'package:denta/features/request_case/domain/usecases/add_keyword_use_case.dart';
-import 'package:denta/features/request_case/domain/usecases/add_patient_question_use_case.dart';
+import 'package:denta/features/request_case/domain/usecases/case_request_lists_use_case.dart';
 import 'package:denta/features/request_case/domain/usecases/get_case_types_use_case.dart';
 import 'package:denta/features/request_case/domain/usecases/submit_case_request_use_case.dart';
 import 'package:denta/features/request_case/domain/usecases/validate_case_request_use_case.dart';
@@ -20,17 +18,13 @@ part 'request_case_state.dart';
 @injectable
 class RequestCaseCubit extends Cubit<RequestCaseState> {
   final GetCaseTypesUseCase getCaseTypesUseCase;
-  final AddKeywordUseCase addKeywordUseCase;
-  final AddPatientQuestionUseCase addPatientQuestionUseCase;
-  final AddCasePhotosUseCase addCasePhotosUseCase;
+  final CaseRequestListsUseCase caseRequestListsUseCase;
   final ValidateCaseRequestUseCase validateCaseRequestUseCase;
   final SubmitCaseRequestUseCase submitCaseRequestUseCase;
 
   RequestCaseCubit(
     this.getCaseTypesUseCase,
-    this.addKeywordUseCase,
-    this.addPatientQuestionUseCase,
-    this.addCasePhotosUseCase,
+    this.caseRequestListsUseCase,
     this.validateCaseRequestUseCase,
     this.submitCaseRequestUseCase,
   ) : super(const RequestCaseState.initial());
@@ -74,7 +68,10 @@ class RequestCaseCubit extends Cubit<RequestCaseState> {
 
   void _addKeyword(String value) => _setParams(
     state.params.copyWith(
-      keywords: addKeywordUseCase(state.params.keywords, value),
+      keywords: caseRequestListsUseCase.addKeyword(
+        state.params.keywords,
+        value,
+      ),
     ),
   );
 
@@ -86,7 +83,7 @@ class RequestCaseCubit extends Cubit<RequestCaseState> {
 
   void _addQuestion(String value) => _setParams(
     state.params.copyWith(
-      patientQuestions: addPatientQuestionUseCase(
+      patientQuestions: caseRequestListsUseCase.addQuestion(
         state.params.patientQuestions,
         value,
       ),
@@ -113,7 +110,10 @@ class RequestCaseCubit extends Cubit<RequestCaseState> {
 
   void _addPhotos(List<String> paths) => _setParams(
     state.params.copyWith(
-      photoPaths: addCasePhotosUseCase(state.params.photoPaths, paths),
+      photoPaths: caseRequestListsUseCase.addPhotos(
+        state.params.photoPaths,
+        paths,
+      ),
     ),
   );
 
