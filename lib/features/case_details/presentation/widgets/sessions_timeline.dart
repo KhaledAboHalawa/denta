@@ -21,10 +21,7 @@ class SessionsTimeline extends StatelessWidget {
     return Column(
       children: [
         for (final (index, session) in sessions.indexed)
-          _TimelineRow(
-            session: session,
-            isLast: index == sessions.length - 1,
-          ),
+          _TimelineRow(session: session, isLast: index == sessions.length - 1),
       ],
     );
   }

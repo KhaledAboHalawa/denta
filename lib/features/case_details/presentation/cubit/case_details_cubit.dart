@@ -27,13 +27,11 @@ class CaseDetailsCubit extends Cubit<CaseDetailsState> {
     final result = await getCaseDetailsUseCase(caseId);
     if (isClosed) return;
     result.when(
-      success: (data) =>
-          emit(state.copyWith(details: BaseState.success(data))),
+      success: (data) => emit(state.copyWith(details: BaseState.success(data))),
       error: (fail) =>
           emit(state.copyWith(details: BaseState.error(fail.message))),
     );
   }
 
-  void _selectTab(CaseDetailsTab tab) =>
-      emit(state.copyWith(selectedTab: tab));
+  void _selectTab(CaseDetailsTab tab) => emit(state.copyWith(selectedTab: tab));
 }

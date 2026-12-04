@@ -77,10 +77,7 @@ class PatientReportTab extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         spacing: 8,
                         children: [
-                          Text(
-                            item.question,
-                            style: context.text.labelDefault,
-                          ),
+                          Text(item.question, style: context.text.labelDefault),
                           Text(
                             item.answer,
                             style: context.text.captionDefault.copyWith(
