@@ -15,4 +15,5 @@ abstract class RoutePaths {
   static const String editMatchPath = '/edit_match';
   static const String requestCasePath = '/request_case';
   static const String requestSubmittedPath = '/request_submitted';
+  static const String caseDetailsPath = '/case_details';
 }

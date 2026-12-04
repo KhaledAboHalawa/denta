@@ -25,6 +25,16 @@ import '../../features/active_cases/domain/usecases/get_active_cases_use_case.da
     as _i724;
 import '../../features/active_cases/presentation/cubit/active_cases_cubit.dart'
     as _i987;
+import '../../features/case_details/data/datasources/case_details_data_source.dart'
+    as _i329;
+import '../../features/case_details/data/repositories/case_details_repo_impl.dart'
+    as _i1064;
+import '../../features/case_details/domain/repositories/case_details_repo.dart'
+    as _i256;
+import '../../features/case_details/domain/usecases/get_case_details_use_case.dart'
+    as _i169;
+import '../../features/case_details/presentation/cubit/case_details_cubit.dart'
+    as _i930;
 import '../../features/forgot_password/presentation/bloc/forgot_password_bloc.dart'
     as _i161;
 import '../../features/notifications/data/datasources/notifications_local_data_source.dart'
@@ -108,6 +118,7 @@ import '../../features/request_case/presentation/cubit/request_case_cubit.dart'
 import '../../features/sign_in/presentation/bloc/sign_in_bloc.dart' as _i640;
 import '../localization/locale_cubit.dart' as _i960;
 import '../network/localizaton_interceptor.dart' as _i356;
+import '../shared/cases/calculate_case_progress_use_case.dart' as _i443;
 import '../shared/theming/cubit/theming_cubit.dart' as _i137;
 import 'modules.dart' as _i738;
 
@@ -124,8 +135,14 @@ extension GetItInjectableX on _i174.GetIt {
       preResolve: true,
     );
     gh.lazySingleton<_i361.Dio>(() => registerModule.dio());
+    gh.lazySingleton<_i443.CalculateCaseProgressUseCase>(
+      () => _i443.CalculateCaseProgressUseCase(),
+    );
     gh.lazySingleton<_i663.ActiveCasesDataSource>(
       () => _i663.ActiveCasesDataSource(),
+    );
+    gh.lazySingleton<_i329.CaseDetailsDataSource>(
+      () => _i329.CaseDetailsDataSource(),
     );
     gh.lazySingleton<_i161.ForgotPasswordCubit>(
       () => _i161.ForgotPasswordCubit(),
@@ -159,6 +176,11 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i489.PendingMatchesRepo>(
       () => _i33.PendingMatchesRepoImpl(
         pendingMatchesDataSource: gh<_i294.PendingMatchesDataSource>(),
+      ),
+    );
+    gh.lazySingleton<_i256.CaseDetailsRepo>(
+      () => _i1064.CaseDetailsRepoImpl(
+        caseDetailsDataSource: gh<_i329.CaseDetailsDataSource>(),
       ),
     );
     gh.lazySingleton<_i945.QuestionnaireDataSource>(
@@ -246,6 +268,12 @@ extension GetItInjectableX on _i174.GetIt {
         pendingMatchesRepo: gh<_i489.PendingMatchesRepo>(),
       ),
     );
+    gh.lazySingleton<_i169.GetCaseDetailsUseCase>(
+      () => _i169.GetCaseDetailsUseCase(
+        caseDetailsRepo: gh<_i256.CaseDetailsRepo>(),
+        calculateCaseProgressUseCase: gh<_i443.CalculateCaseProgressUseCase>(),
+      ),
+    );
     gh.factory<_i193.PendingMatchesCubit>(
       () => _i193.PendingMatchesCubit(gh<_i894.GetPendingMatchesUseCase>()),
     );
@@ -273,6 +301,13 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i327.SubmitCaseRequestUseCase>(
       () => _i327.SubmitCaseRequestUseCase(
         requestCaseRepo: gh<_i772.RequestCaseRepo>(),
+    gh.factory<_i930.CaseDetailsCubit>(
+      () => _i930.CaseDetailsCubit(gh<_i169.GetCaseDetailsUseCase>()),
+    );
+    gh.lazySingleton<_i724.GetActiveCasesUseCase>(
+      () => _i724.GetActiveCasesUseCase(
+        activeCasesRepo: gh<_i277.ActiveCasesRepo>(),
+        calculateCaseProgressUseCase: gh<_i443.CalculateCaseProgressUseCase>(),
       ),
     );
     gh.lazySingleton<_i386.GetOnboardingStatusUseCase>(
@@ -291,11 +326,6 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i211.OnboardingRepo>(
       () => _i527.OnboardingRepoImpl(
         onboardingDataSource: gh<_i304.OnboardingDataSource>(),
-      ),
-    );
-    gh.lazySingleton<_i724.GetActiveCasesUseCase>(
-      () => _i724.GetActiveCasesUseCase(
-        activeCasesRepo: gh<_i277.ActiveCasesRepo>(),
       ),
     );
     gh.factory<_i987.ActiveCasesCubit>(

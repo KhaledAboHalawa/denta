@@ -859,4 +859,36 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get requestSubmittedViewPending => 'View Pending Matches';
+  String get caseDetailsTitle => 'Case Details';
+
+  @override
+  String get nextAppointmentTitle => 'Next appointment';
+
+  @override
+  String get caseDetailsSessionsTab => 'Sessions';
+
+  @override
+  String get caseDetailsPatientReportTab => 'Patient Report';
+
+  @override
+  String get casePhotosTitle => 'Case photos';
+
+  @override
+  String get patientSymptomsTitle => 'Patient symptoms';
+
+  @override
+  String sessionTitle(int number) {
+    return 'Session $number';
+  }
+
+  @override
+  String get sessionScheduled => 'Scheduled';
+
+  @override
+  String logSessionAvailableAfter(String date) {
+    return 'Available after your visit on $date';
+  }
+
+  @override
+  String get caseDetailsLoadFailed => 'Couldn\'t load the case. Tap to retry.';
 }

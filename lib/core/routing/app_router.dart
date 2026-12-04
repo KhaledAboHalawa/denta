@@ -11,6 +11,7 @@ import '../../features/pending_matches/presentation/screens/pending_matches_scre
 import '../../features/request_case/presentation/screens/request_case_screen.dart';
 import '../../features/request_case/presentation/screens/request_submitted_screen.dart';
 import '../../features/onboarding/domain/use_case/get_onboarding_status_use_case.dart';
+import '../../features/case_details/presentation/screens/case_details_screen.dart';
 import '../../features/questionnaire/presentation/screens/questionnaire_screen.dart';
 import '../../features/register/presentation/screens/register_screen.dart';
 import '../../features/sign_in/presentation/screens/sign_in_screen.dart';
@@ -128,6 +129,11 @@ final GoRouter router = GoRouter(
       pageBuilder: (context, state) => CupertinoPage(
         key: state.pageKey,
         child: const RequestSubmittedScreen(),
+      path: '${RoutePaths.caseDetailsPath}/:id',
+      name: RoutePaths.caseDetailsPath,
+      pageBuilder: (context, state) => CupertinoPage(
+        key: state.pageKey,
+        child: CaseDetailsScreen(caseId: state.pathParameters['id']!),
       ),
     ),
   ],
