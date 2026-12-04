@@ -771,4 +771,39 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get activeCasesLoadFailed =>
       'تعذّر تحميل الحالات النشطة. اضغط لإعادة المحاولة.';
+
+  @override
+  String get caseDetailsTitle => 'تفاصيل الحالة';
+
+  @override
+  String get nextAppointmentTitle => 'الموعد القادم';
+
+  @override
+  String get caseDetailsSessionsTab => 'الجلسات';
+
+  @override
+  String get caseDetailsPatientReportTab => 'تقرير المريض';
+
+  @override
+  String get casePhotosTitle => 'صور الحالة';
+
+  @override
+  String get patientSymptomsTitle => 'أعراض المريض';
+
+  @override
+  String sessionTitle(int number) {
+    return 'الجلسة $number';
+  }
+
+  @override
+  String get sessionScheduled => 'مجدولة';
+
+  @override
+  String logSessionAvailableAfter(String date) {
+    return 'متاح بعد زيارتك يوم $date';
+  }
+
+  @override
+  String get caseDetailsLoadFailed =>
+      'تعذّر تحميل الحالة. اضغط لإعادة المحاولة.';
 }

@@ -1,4 +1,5 @@
 import 'package:denta/core/widgets/custom_app_bar.dart';
+import 'package:denta/core/widgets/underline_tab_bar.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -11,7 +12,6 @@ import '../bloc/notifications_bloc.dart';
 import 'notification_empty_state.dart';
 import 'notification_section_header.dart';
 import 'notification_swipe_tile.dart';
-import 'notification_tab.dart';
 import 'notification_tile.dart';
 import 'notifications_skeleton.dart';
 
@@ -40,62 +40,19 @@ class NotificationsBody extends StatelessWidget {
             CustomAppBar(title: l10n.notificationsTitle),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: Column(
-                children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: NotificationTab(
-                          title: l10n.notificationsCasesTab,
-                          selected: category == NotificationCategory.cases,
-                          onTap: () => cubit.doIntent(
-                            const SelectNotificationCategoryEvent(
-                              NotificationCategory.cases,
-                            ),
-                          ),
-                        ),
-                      ),
-                      Expanded(
-                        child: NotificationTab(
-                          title: l10n.notificationsMarketplaceTab,
-                          selected:
-                              category == NotificationCategory.marketplace,
-                          onTap: () => cubit.doIntent(
-                            const SelectNotificationCategoryEvent(
-                              NotificationCategory.marketplace,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                  Stack(
-                    children: [
-                      Container(
-                        height: 2,
-                        decoration: BoxDecoration(
-                          color: colors.info.withValues(alpha: 0.3),
-                          borderRadius: BorderRadius.circular(4),
-                        ),
-                      ),
-                      Align(
-                        alignment: category == NotificationCategory.cases
-                            ? AlignmentDirectional.centerStart
-                            : AlignmentDirectional.centerEnd,
-                        child: FractionallySizedBox(
-                          widthFactor: 0.5,
-                          child: Container(
-                            height: 2,
-                            decoration: BoxDecoration(
-                              color: colors.primary,
-                              borderRadius: BorderRadius.circular(4),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
+              child: UnderlineTabBar(
+                labels: [
+                  l10n.notificationsCasesTab,
+                  l10n.notificationsMarketplaceTab,
                 ],
+                selectedIndex: category == NotificationCategory.cases ? 0 : 1,
+                onChanged: (index) => cubit.doIntent(
+                  SelectNotificationCategoryEvent(
+                    index == 0
+                        ? NotificationCategory.cases
+                        : NotificationCategory.marketplace,
+                  ),
+                ),
               ),
             ),
             const SizedBox(height: 24),

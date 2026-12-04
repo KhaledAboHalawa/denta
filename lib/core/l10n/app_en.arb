@@ -372,5 +372,29 @@
   "howItWorksRequestCase": "Request a case",
   "howItWorksGetMatched": "Get matched",
   "howItWorksMeetPatient": "Meet your patient",
-  "activeCasesLoadFailed": "Couldn't load active cases. Tap to retry."
+  "activeCasesLoadFailed": "Couldn't load active cases. Tap to retry.",
+  "caseDetailsTitle": "Case Details",
+  "nextAppointmentTitle": "Next appointment",
+  "caseDetailsSessionsTab": "Sessions",
+  "caseDetailsPatientReportTab": "Patient Report",
+  "casePhotosTitle": "Case photos",
+  "patientSymptomsTitle": "Patient symptoms",
+  "sessionTitle": "Session {number}",
+  "@sessionTitle": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionScheduled": "Scheduled",
+  "logSessionAvailableAfter": "Available after your visit on {date}",
+  "@logSessionAvailableAfter": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "caseDetailsLoadFailed": "Couldn't load the case. Tap to retry."
 }

@@ -1429,6 +1429,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t load active cases. Tap to retry.'**
   String get activeCasesLoadFailed;
+
+  /// No description provided for @caseDetailsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Case Details'**
+  String get caseDetailsTitle;
+
+  /// No description provided for @nextAppointmentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Next appointment'**
+  String get nextAppointmentTitle;
+
+  /// No description provided for @caseDetailsSessionsTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Sessions'**
+  String get caseDetailsSessionsTab;
+
+  /// No description provided for @caseDetailsPatientReportTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient Report'**
+  String get caseDetailsPatientReportTab;
+
+  /// No description provided for @casePhotosTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Case photos'**
+  String get casePhotosTitle;
+
+  /// No description provided for @patientSymptomsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient symptoms'**
+  String get patientSymptomsTitle;
+
+  /// No description provided for @sessionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Session {number}'**
+  String sessionTitle(int number);
+
+  /// No description provided for @sessionScheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled'**
+  String get sessionScheduled;
+
+  /// No description provided for @logSessionAvailableAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'Available after your visit on {date}'**
+  String logSessionAvailableAfter(String date);
+
+  /// No description provided for @caseDetailsLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the case. Tap to retry.'**
+  String get caseDetailsLoadFailed;
 }
 
 class _AppLocalizationsDelegate

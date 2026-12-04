@@ -242,5 +242,15 @@
   "howItWorksRequestCase": "اطلب حالة",
   "howItWorksGetMatched": "احصل على مطابقة",
   "howItWorksMeetPatient": "قابل مريضك",
-  "activeCasesLoadFailed": "تعذّر تحميل الحالات النشطة. اضغط لإعادة المحاولة."
+  "activeCasesLoadFailed": "تعذّر تحميل الحالات النشطة. اضغط لإعادة المحاولة.",
+  "caseDetailsTitle": "تفاصيل الحالة",
+  "nextAppointmentTitle": "الموعد القادم",
+  "caseDetailsSessionsTab": "الجلسات",
+  "caseDetailsPatientReportTab": "تقرير المريض",
+  "casePhotosTitle": "صور الحالة",
+  "patientSymptomsTitle": "أعراض المريض",
+  "sessionTitle": "الجلسة {number}",
+  "sessionScheduled": "مجدولة",
+  "logSessionAvailableAfter": "متاح بعد زيارتك يوم {date}",
+  "caseDetailsLoadFailed": "تعذّر تحميل الحالة. اضغط لإعادة المحاولة."
 }

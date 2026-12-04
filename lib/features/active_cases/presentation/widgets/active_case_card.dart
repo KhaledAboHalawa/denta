@@ -1,18 +1,19 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:intl/intl.dart';
-import 'package:skeletonizer/skeletonizer.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
 import '../../../../core/utils/app_icons.dart';
+import '../../../../core/widgets/case_summary_card.dart';
 import '../../../../core/widgets/custom_button.dart';
 
 /// Home card that summarizes the student's current active case.
 ///
-/// UI-only for now: it takes plain values until the backend contract for
-/// cases is final.
+/// The summary itself is [CaseSummaryCard], shared with the case details
+/// screen; this adds the clinic and date row, the "Log Session" button and
+/// the tap to open the case.
 class ActiveCaseCard extends StatelessWidget {
   const ActiveCaseCard({
     super.key,
@@ -24,6 +25,7 @@ class ActiveCaseCard extends StatelessWidget {
     required this.totalVisits,
     required this.progress,
     required this.onLogSession,
+    this.onTap,
   }) : assert(progress >= 0 && progress <= 1);
   const ActiveCaseCard.dummy({
     super.key,
@@ -35,6 +37,7 @@ class ActiveCaseCard extends StatelessWidget {
     this.totalVisits = 6,
     this.progress = 1,
     this.onLogSession,
+    this.onTap,
   });
   final String caseTitle;
   final String patientName;
@@ -47,87 +50,30 @@ class ActiveCaseCard extends StatelessWidget {
   final double progress;
   final VoidCallback? onLogSession;
 
+  /// Opens the case details.
+  final VoidCallback? onTap;
+
   @override
   Widget build(BuildContext context) {
     final colors = context.appColors;
     final l10n = AppLocalizations.of(context)!;
     final locale = Localizations.localeOf(context).toString();
 
-    final captionOnDark = context.text.captionDefault.copyWith(
-      color: colors.secondary,
-    );
     final captionWhite = context.text.captionDefault.copyWith(
       color: colors.white,
     );
 
-    return Container(
-      padding: const EdgeInsetsDirectional.symmetric(
-        horizontal: 20,
-        vertical: 16,
-      ),
-      margin: const EdgeInsets.symmetric(horizontal: 10),
-      decoration: BoxDecoration(
-        gradient: colors.dentaGradient,
-        borderRadius: BorderRadius.circular(12),
-        boxShadow: [
-          BoxShadow(
-            color: colors.primary.withValues(alpha: 0.35),
-            offset: const Offset(0, 3),
-            blurRadius: 7,
-          ),
-        ],
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Flexible(
-                child: Text(
-                  l10n.currentActiveCase,
-                  style: captionOnDark,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ),
-              const SizedBox(width: 12),
-              Skeleton.leaf(
-                child: Container(
-                  height: 25,
-                  padding: const EdgeInsetsDirectional.symmetric(
-                    horizontal: 10,
-                  ),
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: colors.glassLight.withValues(alpha: 0.3),
-                    borderRadius: BorderRadius.circular(4),
-                  ),
-                  child: Text(
-                    l10n.visitProgress(currentVisit, totalVisits),
-                    style: captionWhite,
-                  ),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          Text(
-            caseTitle,
-            style: context.text.heading2.copyWith(color: colors.white),
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-          ),
-          const SizedBox(height: 4),
-          Text(
-            l10n.patientLabel(patientName),
-            style: captionOnDark,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-          ),
-          const SizedBox(height: 16),
-          Wrap(
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 10),
+      child: GestureDetector(
+        onTap: onTap,
+        child: CaseSummaryCard(
+          caseTitle: caseTitle,
+          patientName: patientName,
+          currentVisit: currentVisit,
+          totalVisits: totalVisits,
+          progress: progress,
+          details: Wrap(
             spacing: 12,
             runSpacing: 4,
             children: [
@@ -143,21 +89,7 @@ class ActiveCaseCard extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 20),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(l10n.caseProgress, style: captionOnDark),
-              Text(
-                NumberFormat.percentPattern(locale).format(progress),
-                style: captionOnDark,
-              ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          _ProgressBar(progress: progress, color: colors.white),
-          const SizedBox(height: 20),
-          CustomButton(
+          action: CustomButton(
             isLoading: false,
             title: l10n.logSession,
             onPressed: onLogSession,
@@ -165,7 +97,7 @@ class ActiveCaseCard extends StatelessWidget {
             foregroundColor: colors.primary,
             height: 56,
           ),
-        ],
+        ),
       ),
     );
   }
@@ -191,37 +123,6 @@ class _IconLabel extends StatelessWidget {
         SvgPicture.asset(icon, width: 16, height: 16),
         Flexible(child: Text(label, style: style)),
       ],
-    );
-  }
-}
-
-class _ProgressBar extends StatelessWidget {
-  const _ProgressBar({required this.progress, required this.color});
-
-  final double progress;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    const radius = 3.726;
-    return Container(
-      height: 8,
-      width: double.infinity,
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.4),
-        borderRadius: BorderRadius.circular(radius),
-      ),
-      child: FractionallySizedBox(
-        alignment: AlignmentDirectional.centerStart,
-        widthFactor: progress,
-        heightFactor: 7.452 / 8,
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            color: color,
-            borderRadius: BorderRadius.circular(radius),
-          ),
-        ),
-      ),
     );
   }
 }
