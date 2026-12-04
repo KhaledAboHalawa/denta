@@ -1094,17 +1094,17 @@ abstract class AppLocalizations {
   /// **'Next Step'**
   String get questionnaireNextStep;
 
-  /// No description provided for @questionnaireSearchHint.
+  /// No description provided for @selectionSheetSearchHint.
   ///
   /// In en, this message translates to:
   /// **'Search'**
-  String get questionnaireSearchHint;
+  String get selectionSheetSearchHint;
 
-  /// No description provided for @questionnaireNoResults.
+  /// No description provided for @selectionSheetNoResults.
   ///
   /// In en, this message translates to:
   /// **'No results found'**
-  String get questionnaireNoResults;
+  String get selectionSheetNoResults;
 
   /// No description provided for @questionnaireLoadUniversitiesFailed.
   ///
@@ -1429,6 +1429,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t load active cases. Tap to retry.'**
   String get activeCasesLoadFailed;
+
+  /// No description provided for @requestCaseCaseTypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Case type'**
+  String get requestCaseCaseTypeLabel;
+
+  /// No description provided for @requestCaseCaseTypeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search a case type'**
+  String get requestCaseCaseTypeHint;
+
+  /// No description provided for @requestCaseRequirementsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Requirements'**
+  String get requestCaseRequirementsLabel;
+
+  /// No description provided for @requestCaseRequirementsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe the case, e.g. tooth number, severity, patient age...'**
+  String get requestCaseRequirementsHint;
+
+  /// No description provided for @requestCaseKeywordsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Keywords'**
+  String get requestCaseKeywordsLabel;
+
+  /// No description provided for @requestCaseKeywordsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type keywords that describe the case'**
+  String get requestCaseKeywordsHint;
+
+  /// No description provided for @requestCaseQuestionsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions for patient'**
+  String get requestCaseQuestionsLabel;
+
+  /// No description provided for @requestCaseQuestionsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Where exactly do you feel the pain'**
+  String get requestCaseQuestionsHint;
+
+  /// No description provided for @requestCaseAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get requestCaseAdd;
+
+  /// No description provided for @requestCaseAvailabilityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient availability'**
+  String get requestCaseAvailabilityLabel;
+
+  /// No description provided for @requestCaseAvailabilityHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Select start and end date'**
+  String get requestCaseAvailabilityHint;
+
+  /// No description provided for @requestCaseClinicLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Clinic location'**
+  String get requestCaseClinicLabel;
+
+  /// No description provided for @requestCaseClinicHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type the clinic name and address'**
+  String get requestCaseClinicHint;
+
+  /// No description provided for @requestCaseSupervisorLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Supervisor full name'**
+  String get requestCaseSupervisorLabel;
+
+  /// No description provided for @requestCaseSupervisorHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your supervisor\'s full name'**
+  String get requestCaseSupervisorHint;
+
+  /// No description provided for @requestCaseSupervisorHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown to patients so they know a dentist is supervising.'**
+  String get requestCaseSupervisorHelper;
+
+  /// No description provided for @requestCasePhotosLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Similar past cases'**
+  String get requestCasePhotosLabel;
+
+  /// No description provided for @requestCasePhotosUpload.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload similar case photos'**
+  String get requestCasePhotosUpload;
+
+  /// No description provided for @requestCasePhotosNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Only upload photos where the patient can\'t be identified, or who gave consent.'**
+  String get requestCasePhotosNote;
+
+  /// No description provided for @requestCaseSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit Request'**
+  String get requestCaseSubmit;
+
+  /// No description provided for @requestCaseRequiredError.
+  ///
+  /// In en, this message translates to:
+  /// **'This field is required'**
+  String get requestCaseRequiredError;
+
+  /// No description provided for @requestCaseLoadCaseTypesFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load case types. Tap to retry.'**
+  String get requestCaseLoadCaseTypesFailed;
+
+  /// No description provided for @requestCaseSubmitFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t send your request. Please try again.'**
+  String get requestCaseSubmitFailed;
+
+  /// No description provided for @requestSubmittedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Request Submitted'**
+  String get requestSubmittedTitle;
+
+  /// No description provided for @requestSubmittedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'re looking for a matching patient. You\'ll get a notification as soon as we find one.'**
+  String get requestSubmittedMessage;
+
+  /// No description provided for @requestSubmittedBackToHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Back To Home'**
+  String get requestSubmittedBackToHome;
+
+  /// No description provided for @requestSubmittedViewPending.
+  ///
+  /// In en, this message translates to:
+  /// **'View Pending Matches'**
+  String get requestSubmittedViewPending;
 
   /// No description provided for @caseDetailsTitle.
   ///

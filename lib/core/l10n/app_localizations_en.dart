@@ -589,10 +589,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get questionnaireNextStep => 'Next Step';
 
   @override
-  String get questionnaireSearchHint => 'Search';
+  String get selectionSheetSearchHint => 'Search';
 
   @override
-  String get questionnaireNoResults => 'No results found';
+  String get selectionSheetNoResults => 'No results found';
 
   @override
   String get questionnaireLoadUniversitiesFailed =>
@@ -771,6 +771,94 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get activeCasesLoadFailed =>
       'Couldn\'t load active cases. Tap to retry.';
+
+  @override
+  String get requestCaseCaseTypeLabel => 'Case type';
+
+  @override
+  String get requestCaseCaseTypeHint => 'Search a case type';
+
+  @override
+  String get requestCaseRequirementsLabel => 'Requirements';
+
+  @override
+  String get requestCaseRequirementsHint =>
+      'Describe the case, e.g. tooth number, severity, patient age...';
+
+  @override
+  String get requestCaseKeywordsLabel => 'Keywords';
+
+  @override
+  String get requestCaseKeywordsHint => 'Type keywords that describe the case';
+
+  @override
+  String get requestCaseQuestionsLabel => 'Questions for patient';
+
+  @override
+  String get requestCaseQuestionsHint =>
+      'e.g. Where exactly do you feel the pain';
+
+  @override
+  String get requestCaseAdd => 'Add';
+
+  @override
+  String get requestCaseAvailabilityLabel => 'Patient availability';
+
+  @override
+  String get requestCaseAvailabilityHint => 'Select start and end date';
+
+  @override
+  String get requestCaseClinicLabel => 'Clinic location';
+
+  @override
+  String get requestCaseClinicHint => 'Type the clinic name and address';
+
+  @override
+  String get requestCaseSupervisorLabel => 'Supervisor full name';
+
+  @override
+  String get requestCaseSupervisorHint => 'Enter your supervisor\'s full name';
+
+  @override
+  String get requestCaseSupervisorHelper =>
+      'Shown to patients so they know a dentist is supervising.';
+
+  @override
+  String get requestCasePhotosLabel => 'Similar past cases';
+
+  @override
+  String get requestCasePhotosUpload => 'Upload similar case photos';
+
+  @override
+  String get requestCasePhotosNote =>
+      'Only upload photos where the patient can\'t be identified, or who gave consent.';
+
+  @override
+  String get requestCaseSubmit => 'Submit Request';
+
+  @override
+  String get requestCaseRequiredError => 'This field is required';
+
+  @override
+  String get requestCaseLoadCaseTypesFailed =>
+      'Couldn\'t load case types. Tap to retry.';
+
+  @override
+  String get requestCaseSubmitFailed =>
+      'Couldn\'t send your request. Please try again.';
+
+  @override
+  String get requestSubmittedTitle => 'Request Submitted';
+
+  @override
+  String get requestSubmittedMessage =>
+      'We\'re looking for a matching patient. You\'ll get a notification as soon as we find one.';
+
+  @override
+  String get requestSubmittedBackToHome => 'Back To Home';
+
+  @override
+  String get requestSubmittedViewPending => 'View Pending Matches';
 
   @override
   String get caseDetailsTitle => 'Case Details';

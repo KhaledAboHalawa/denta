@@ -14,7 +14,7 @@ import 'package:denta/features/questionnaire/presentation/cubit/questionnaire_cu
 import 'package:denta/features/questionnaire/presentation/widgets/academic_year_chips.dart';
 import 'package:denta/features/questionnaire/presentation/widgets/id_card_upload.dart';
 import 'package:denta/features/questionnaire/presentation/widgets/image_source_sheet.dart';
-import 'package:denta/features/questionnaire/presentation/widgets/selection_bottom_sheet.dart';
+import 'package:denta/core/widgets/selection_bottom_sheet.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 

@@ -8,6 +8,8 @@ import '../../features/main_layout/presentation/screens/main_screen.dart';
 import '../../features/pending_matches/presentation/screens/edit_match_screen.dart';
 import '../../features/pending_matches/presentation/screens/match_details_screen.dart';
 import '../../features/pending_matches/presentation/screens/pending_matches_screen.dart';
+import '../../features/request_case/presentation/screens/request_case_screen.dart';
+import '../../features/request_case/presentation/screens/request_submitted_screen.dart';
 import '../../features/onboarding/domain/use_case/get_onboarding_status_use_case.dart';
 import '../../features/case_details/presentation/screens/case_details_screen.dart';
 import '../../features/questionnaire/presentation/screens/questionnaire_screen.dart';
@@ -113,6 +115,20 @@ final GoRouter router = GoRouter(
       pageBuilder: (context, state) => CupertinoPage(
         key: state.pageKey,
         child: EditMatchScreen(matchId: state.pathParameters['id']!),
+      ),
+    ),
+    GoRoute(
+      path: RoutePaths.requestCasePath,
+      name: RoutePaths.requestCasePath,
+      pageBuilder: (context, state) =>
+          CupertinoPage(key: state.pageKey, child: const RequestCaseScreen()),
+    ),
+    GoRoute(
+      path: RoutePaths.requestSubmittedPath,
+      name: RoutePaths.requestSubmittedPath,
+      pageBuilder: (context, state) => CupertinoPage(
+        key: state.pageKey,
+        child: const RequestSubmittedScreen(),
       ),
     ),
     GoRoute(

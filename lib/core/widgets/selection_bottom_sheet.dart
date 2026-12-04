@@ -79,7 +79,7 @@ class _SelectionSheetState<T> extends State<_SelectionSheet<T>> {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: CustomTextField(
-                hint: l10n.questionnaireSearchHint,
+                hint: l10n.selectionSheetSearchHint,
                 onChange: (value) => setState(() => _query = value),
                 prefixIcon: Icons.search,
               ),
@@ -91,7 +91,7 @@ class _SelectionSheetState<T> extends State<_SelectionSheet<T>> {
                       padding: const EdgeInsets.all(24),
                       child: Center(
                         child: Text(
-                          l10n.questionnaireNoResults,
+                          l10n.selectionSheetNoResults,
                           style: context.text.captionDefault,
                         ),
                       ),

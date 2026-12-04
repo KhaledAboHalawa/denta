@@ -8,9 +8,9 @@ import 'package:denta/core/widgets/custom_text_button.dart';
 import 'package:denta/core/widgets/custom_text_field.dart';
 import 'package:denta/features/questionnaire/presentation/cubit/questionnaire_cubit.dart';
 import 'package:denta/core/utils/media_picker.dart';
-import 'package:denta/features/questionnaire/presentation/widgets/case_photos_grid.dart';
-import 'package:denta/features/questionnaire/presentation/widgets/file_chip.dart';
-import 'package:denta/features/questionnaire/presentation/widgets/upload_drop_zone.dart';
+import 'package:denta/core/widgets/case_photos_grid.dart';
+import 'package:denta/core/widgets/removable_chip.dart';
+import 'package:denta/core/widgets/upload_drop_zone.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
@@ -167,7 +167,7 @@ class _ProfileExtrasFormState extends State<ProfileExtrasForm> {
                 runSpacing: 10,
                 children: [
                   for (final path in state.profileExtras.certificationPaths)
-                    FileChip(
+                    RemovableChip(
                       label: fileNameOf(path),
                       onRemove: () => _cubit.doIntent(
                         QuestionnaireSetCertificationsEvent(

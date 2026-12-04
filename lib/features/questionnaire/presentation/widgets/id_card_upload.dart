@@ -5,10 +5,10 @@ import 'package:denta/core/theme/app_colors.dart';
 import 'package:denta/core/theme/app_typography.dart';
 import 'package:denta/core/utils/app_icons.dart';
 import 'package:denta/core/utils/app_helper.dart';
-import 'package:denta/features/questionnaire/presentation/widgets/upload_drop_zone.dart';
+import 'package:denta/core/widgets/upload_drop_zone.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'file_chip.dart';
+import 'package:denta/core/widgets/circle_close_button.dart';
 
 /// Empty: dashed upload zone. Filled: small preview tile (tap to replace).
 class IdCardUpload extends StatelessWidget {
