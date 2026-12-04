@@ -1,6 +1,7 @@
 import 'package:denta/core/theme/app_colors.dart';
 import 'package:denta/features/active_cases/domain/entities/active_case_with_progress_entity.dart';
 import 'package:denta/features/active_cases/presentation/widgets/active_case_card.dart';
+import 'package:denta/features/case_details/presentation/utils/case_details_navigation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
@@ -61,6 +62,7 @@ class _ActiveCasesWidgetState extends State<ActiveCasesWidget> {
                       totalVisits: activeCase.totalVisits,
                       progress: item.progress,
                       onLogSession: () {},
+                      onTap: () => context.openCaseDetails(activeCase.id),
                     );
                   },
                 ),
