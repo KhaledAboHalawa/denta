@@ -129,6 +129,9 @@ final GoRouter router = GoRouter(
       pageBuilder: (context, state) => CupertinoPage(
         key: state.pageKey,
         child: const RequestSubmittedScreen(),
+      ),
+    ),
+    GoRoute(
       path: '${RoutePaths.caseDetailsPath}/:id',
       name: RoutePaths.caseDetailsPath,
       pageBuilder: (context, state) => CupertinoPage(

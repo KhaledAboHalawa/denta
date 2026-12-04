@@ -857,6 +857,8 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get requestSubmittedViewPending => 'عرض المطابقات المعلقة';
+
+  @override
   String get caseDetailsTitle => 'تفاصيل الحالة';
 
   @override

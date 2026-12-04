@@ -1591,6 +1591,7 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'View Pending Matches'**
   String get requestSubmittedViewPending;
+
   /// No description provided for @caseDetailsTitle.
   ///
   /// In en, this message translates to:

@@ -101,12 +101,8 @@ import '../../features/request_case/data/repositories/request_case_repo_impl.dar
     as _i222;
 import '../../features/request_case/domain/repositories/request_case_repo.dart'
     as _i772;
-import '../../features/request_case/domain/usecases/add_case_photos_use_case.dart'
-    as _i764;
-import '../../features/request_case/domain/usecases/add_keyword_use_case.dart'
-    as _i939;
-import '../../features/request_case/domain/usecases/add_patient_question_use_case.dart'
-    as _i102;
+import '../../features/request_case/domain/usecases/case_request_lists_use_case.dart'
+    as _i916;
 import '../../features/request_case/domain/usecases/get_case_types_use_case.dart'
     as _i444;
 import '../../features/request_case/domain/usecases/submit_case_request_use_case.dart'
@@ -156,12 +152,8 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i243.RequestCaseDataSource>(
       () => _i243.RequestCaseDataSource(),
     );
-    gh.lazySingleton<_i764.AddCasePhotosUseCase>(
-      () => _i764.AddCasePhotosUseCase(),
-    );
-    gh.lazySingleton<_i939.AddKeywordUseCase>(() => _i939.AddKeywordUseCase());
-    gh.lazySingleton<_i102.AddPatientQuestionUseCase>(
-      () => _i102.AddPatientQuestionUseCase(),
+    gh.lazySingleton<_i916.CaseRequestListsUseCase>(
+      () => _i916.CaseRequestListsUseCase(),
     );
     gh.lazySingleton<_i561.ValidateCaseRequestUseCase>(
       () => _i561.ValidateCaseRequestUseCase(),
@@ -293,6 +285,9 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i356.LocalizatonInterceptor>(
       () => _i356.LocalizatonInterceptor(gh<_i960.LocaleCubit>()),
     );
+    gh.factory<_i930.CaseDetailsCubit>(
+      () => _i930.CaseDetailsCubit(gh<_i169.GetCaseDetailsUseCase>()),
+    );
     gh.lazySingleton<_i444.GetCaseTypesUseCase>(
       () => _i444.GetCaseTypesUseCase(
         requestCaseRepo: gh<_i772.RequestCaseRepo>(),
@@ -301,8 +296,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i327.SubmitCaseRequestUseCase>(
       () => _i327.SubmitCaseRequestUseCase(
         requestCaseRepo: gh<_i772.RequestCaseRepo>(),
-    gh.factory<_i930.CaseDetailsCubit>(
-      () => _i930.CaseDetailsCubit(gh<_i169.GetCaseDetailsUseCase>()),
+      ),
     );
     gh.lazySingleton<_i724.GetActiveCasesUseCase>(
       () => _i724.GetActiveCasesUseCase(
@@ -334,9 +328,7 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i923.RequestCaseCubit>(
       () => _i923.RequestCaseCubit(
         gh<_i444.GetCaseTypesUseCase>(),
-        gh<_i939.AddKeywordUseCase>(),
-        gh<_i102.AddPatientQuestionUseCase>(),
-        gh<_i764.AddCasePhotosUseCase>(),
+        gh<_i916.CaseRequestListsUseCase>(),
         gh<_i561.ValidateCaseRequestUseCase>(),
         gh<_i327.SubmitCaseRequestUseCase>(),
       ),

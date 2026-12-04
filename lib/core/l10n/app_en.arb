@@ -399,7 +399,7 @@
   "requestSubmittedTitle": "Request Submitted",
   "requestSubmittedMessage": "We're looking for a matching patient. You'll get a notification as soon as we find one.",
   "requestSubmittedBackToHome": "Back To Home",
-  "requestSubmittedViewPending": "View Pending Matches"
+  "requestSubmittedViewPending": "View Pending Matches",
   "caseDetailsTitle": "Case Details",
   "nextAppointmentTitle": "Next appointment",
   "caseDetailsSessionsTab": "Sessions",

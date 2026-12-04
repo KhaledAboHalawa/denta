@@ -269,7 +269,7 @@
   "requestSubmittedTitle": "تم إرسال الطلب",
   "requestSubmittedMessage": "نبحث عن مريض مناسب. سيصلك إشعار فور أن نجده.",
   "requestSubmittedBackToHome": "العودة إلى الرئيسية",
-  "requestSubmittedViewPending": "عرض المطابقات المعلقة"
+  "requestSubmittedViewPending": "عرض المطابقات المعلقة",
   "caseDetailsTitle": "تفاصيل الحالة",
   "nextAppointmentTitle": "الموعد القادم",
   "caseDetailsSessionsTab": "الجلسات",

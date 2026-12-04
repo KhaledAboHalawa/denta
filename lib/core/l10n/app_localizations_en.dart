@@ -859,6 +859,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get requestSubmittedViewPending => 'View Pending Matches';
+
+  @override
   String get caseDetailsTitle => 'Case Details';
 
   @override
