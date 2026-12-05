@@ -1,7 +1,11 @@
 import 'package:denta/core/theme/app_colors.dart';
 import 'package:denta/features/active_cases/domain/entities/active_case_with_progress_entity.dart';
 import 'package:denta/features/active_cases/presentation/widgets/active_case_card.dart';
+import 'package:denta/features/active_cases/presentation/cubit/active_cases_cubit.dart';
 import 'package:denta/features/case_details/presentation/utils/case_details_navigation.dart';
+import 'package:denta/features/log_session/presentation/utils/log_session_args.dart';
+import 'package:denta/features/log_session/presentation/utils/log_session_navigation.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
@@ -61,7 +65,20 @@ class _ActiveCasesWidgetState extends State<ActiveCasesWidget> {
                       currentVisit: activeCase.currentVisit,
                       totalVisits: activeCase.totalVisits,
                       progress: item.progress,
-                      onLogSession: () {},
+                      onLogSession: () async {
+                        final saved = await context.openLogSession(
+                          LogSessionArgs(
+                            caseId: activeCase.id,
+                            currentVisit: activeCase.currentVisit,
+                            totalVisits: activeCase.totalVisits,
+                          ),
+                        );
+                        if (saved == true && context.mounted) {
+                          context.read<ActiveCasesCubit>().doIntent(
+                            const ActiveCasesLoadEvent(),
+                          );
+                        }
+                      },
                       onTap: () => context.openCaseDetails(activeCase.id),
                     );
                   },

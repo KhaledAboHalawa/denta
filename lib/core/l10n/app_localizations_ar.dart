@@ -829,14 +829,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String get requestCasePhotosUpload => 'ارفع صور حالات مشابهة';
 
   @override
-  String get requestCasePhotosNote =>
+  String get photosPrivacyNote =>
       'ارفع فقط الصور التي لا يمكن التعرف فيها على المريض، أو التي وافق أصحابها.';
 
   @override
   String get requestCaseSubmit => 'إرسال الطلب';
 
   @override
-  String get requestCaseRequiredError => 'هذا الحقل مطلوب';
+  String get thisFieldRequiredError => 'هذا الحقل مطلوب';
 
   @override
   String get requestCaseLoadCaseTypesFailed =>
@@ -892,4 +892,43 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get caseDetailsLoadFailed =>
       'تعذّر تحميل الحالة. اضغط لإعادة المحاولة.';
+
+  @override
+  String get logSessionNoteLabel => 'ماذا تم اليوم؟';
+
+  @override
+  String get logSessionNoteHint => 'مثال: تم إكمال تجويف الوصول و...';
+
+  @override
+  String get logSessionPhotosLabel => 'صور الجلسة';
+
+  @override
+  String get logSessionPhotosUpload => 'ارفع الصور هنا';
+
+  @override
+  String get logSessionExtraVisitNeeded => 'هناك حاجة لزيارة إضافية';
+
+  @override
+  String get logSessionSelectDayAndTime => 'اختر اليوم والوقت';
+
+  @override
+  String get logSessionPatientNotified => 'سيتم إشعار مريضك';
+
+  @override
+  String get logSessionNextAppointmentError => 'اختر يومًا ووقتًا في المستقبل';
+
+  @override
+  String get saveAndUpdate => 'حفظ وتحديث';
+
+  @override
+  String get completeAndRefer => 'إكمال وإحالة';
+
+  @override
+  String get completeCase => 'إكمال الحالة';
+
+  @override
+  String get logSessionSaved => 'تم حفظ الجلسة';
+
+  @override
+  String get logSessionFailed => 'تعذّر حفظ الجلسة. حاول مرة أخرى.';
 }

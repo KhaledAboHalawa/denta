@@ -7,17 +7,21 @@ import 'package:denta/core/widgets/upload_drop_zone.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// "Similar past cases": the upload area, the chosen photos and the privacy
+/// Photos field: a label, the upload area, the chosen photos and the privacy
 /// note. The upload area goes away once [isFull].
 class CasePhotosSection extends StatelessWidget {
   const CasePhotosSection({
     super.key,
+    required this.label,
+    required this.uploadLabel,
     required this.paths,
     required this.isFull,
     required this.onPick,
     required this.onRemove,
   });
 
+  final String label;
+  final String uploadLabel;
   final List<String> paths;
   final bool isFull;
   final VoidCallback onPick;
@@ -36,11 +40,11 @@ class CasePhotosSection extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           spacing: 8,
           children: [
-            Text(l10n.requestCasePhotosLabel, style: context.text.bodyMedium),
+            Text(label, style: context.text.bodyMedium),
             if (!isFull)
               UploadDropZone(
                 iconAsset: AppIcons.image,
-                label: l10n.requestCasePhotosUpload,
+                label: uploadLabel,
                 onTap: onPick,
               ),
             if (paths.isNotEmpty)
@@ -59,7 +63,7 @@ class CasePhotosSection extends StatelessWidget {
             ),
             Expanded(
               child: Text(
-                l10n.requestCasePhotosNote,
+                l10n.photosPrivacyNote,
                 style: context.text.captionDefault.copyWith(
                   color: colors.infoDark,
                 ),

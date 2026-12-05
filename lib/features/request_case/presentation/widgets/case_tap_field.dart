@@ -1,9 +1,8 @@
 import 'package:denta/core/theme/app_colors.dart';
 import 'package:denta/core/theme/app_typography.dart';
+import 'package:denta/core/widgets/case_field_frame.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
-
-import 'case_field_frame.dart';
 
 /// Read-only field that opens a picker when tapped, with a leading icon.
 class CaseTapField extends StatelessWidget {

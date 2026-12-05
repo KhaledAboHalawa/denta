@@ -1,6 +1,8 @@
 import 'package:denta/core/l10n/app_localizations.dart';
 import 'package:denta/core/utils/app_icons.dart';
 import 'package:denta/core/utils/media_picker.dart';
+import 'package:denta/core/widgets/case_photos_section.dart';
+import 'package:denta/core/widgets/case_text_field.dart';
 import 'package:denta/core/widgets/custom_button.dart';
 import 'package:denta/core/widgets/removable_chip.dart';
 import 'package:denta/core/widgets/selection_bottom_sheet.dart';
@@ -14,9 +16,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/config/base_state/base_state.dart';
 import 'add_item_field.dart';
-import 'case_photos_section.dart';
 import 'case_tap_field.dart';
-import 'case_text_field.dart';
 import 'question_chip.dart';
 
 class RequestCaseForm extends StatefulWidget {
@@ -115,7 +115,7 @@ class _RequestCaseFormState extends State<RequestCaseForm> {
       builder: (context, state) {
         final params = state.params;
         String? errorOf(CaseRequestField field) =>
-            state.hasError(field) ? l10n.requestCaseRequiredError : null;
+            state.hasError(field) ? l10n.thisFieldRequiredError : null;
 
         final start = params.availabilityStart;
         final end = params.availabilityEnd;
@@ -234,6 +234,8 @@ class _RequestCaseFormState extends State<RequestCaseForm> {
                   ),
                 ),
                 CasePhotosSection(
+                  label: l10n.requestCasePhotosLabel,
+                  uploadLabel: l10n.requestCasePhotosUpload,
                   paths: params.photoPaths,
                   isFull:
                       params.photoPaths.length >= CaseRequestLimits.maxPhotos,

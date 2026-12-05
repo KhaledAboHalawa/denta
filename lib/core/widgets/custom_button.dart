@@ -11,10 +11,14 @@ class CustomButton extends StatelessWidget {
     this.shrink = false,
     this.backgroundColor,
     this.foregroundColor,
+    this.borderColor,
     this.height,
   });
   final Color? backgroundColor;
   final Color? foregroundColor;
+
+  /// Border colour. Defaults to the background colour.
+  final Color? borderColor;
   final bool isLoading;
   final bool shrink;
 
@@ -35,7 +39,7 @@ class CustomButton extends StatelessWidget {
             side: BorderSide(
               color: onPressed == null
                   ? Colors.transparent
-                  : backgroundColor ?? context.appColors.primary,
+                  : borderColor ?? backgroundColor ?? context.appColors.primary,
             ),
           ),
           onPressed: isLoading ? () {} : onPressed,
@@ -45,10 +49,16 @@ class CustomButton extends StatelessWidget {
                   strokeWidth: 3,
                   constraints: BoxConstraints(minWidth: 23, minHeight: 23),
                 )
-              : Text(
-                  title,
-                  style: context.text.buttonDefault.copyWith(
-                    color: foregroundColor,
+              // Shrinks a label that is wider than the button instead of
+              // clipping it.
+              : FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    title,
+                    maxLines: 1,
+                    style: context.text.buttonDefault.copyWith(
+                      color: foregroundColor,
+                    ),
                   ),
                 ),
         ),

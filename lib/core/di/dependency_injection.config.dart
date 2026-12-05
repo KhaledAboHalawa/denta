@@ -37,6 +37,18 @@ import '../../features/case_details/presentation/cubit/case_details_cubit.dart'
     as _i930;
 import '../../features/forgot_password/presentation/bloc/forgot_password_bloc.dart'
     as _i161;
+import '../../features/log_session/data/datasources/log_session_data_source.dart'
+    as _i292;
+import '../../features/log_session/data/repositories/log_session_repo_impl.dart'
+    as _i4;
+import '../../features/log_session/domain/repositories/log_session_repo.dart'
+    as _i274;
+import '../../features/log_session/domain/usecases/log_session_rules_use_case.dart'
+    as _i384;
+import '../../features/log_session/domain/usecases/submit_log_session_use_case.dart'
+    as _i972;
+import '../../features/log_session/presentation/cubit/log_session_cubit.dart'
+    as _i153;
 import '../../features/notifications/data/datasources/notifications_local_data_source.dart'
     as _i1034;
 import '../../features/notifications/data/repositories/notifications_repository_impl.dart'
@@ -143,6 +155,12 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i161.ForgotPasswordCubit>(
       () => _i161.ForgotPasswordCubit(),
     );
+    gh.lazySingleton<_i292.LogSessionDataSource>(
+      () => _i292.LogSessionDataSource(),
+    );
+    gh.lazySingleton<_i384.LogSessionRulesUseCase>(
+      () => _i384.LogSessionRulesUseCase(),
+    );
     gh.lazySingleton<_i1034.NotificationsLocalDataSource>(
       () => _i1034.NotificationsLocalDataSource(),
     );
@@ -211,6 +229,11 @@ extension GetItInjectableX on _i174.GetIt {
         registerDataSource: gh<_i477.RegisterDataSource>(),
       ),
     );
+    gh.lazySingleton<_i274.LogSessionRepo>(
+      () => _i4.LogSessionRepoImpl(
+        logSessionDataSource: gh<_i292.LogSessionDataSource>(),
+      ),
+    );
     gh.lazySingleton<_i960.LocaleCubit>(
       () => _i960.LocaleCubit(gh<_i460.SharedPreferences>()),
     );
@@ -238,6 +261,18 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i734.MarkNotificationReadUseCase>(),
         gh<_i736.MarkAllNotificationsReadUseCase>(),
         gh<_i1005.DeleteNotificationUseCase>(),
+      ),
+    );
+    gh.lazySingleton<_i972.SubmitLogSessionUseCase>(
+      () => _i972.SubmitLogSessionUseCase(
+        logSessionRepo: gh<_i274.LogSessionRepo>(),
+        logSessionRulesUseCase: gh<_i384.LogSessionRulesUseCase>(),
+      ),
+    );
+    gh.factory<_i153.LogSessionCubit>(
+      () => _i153.LogSessionCubit(
+        gh<_i384.LogSessionRulesUseCase>(),
+        gh<_i972.SubmitLogSessionUseCase>(),
       ),
     );
     gh.lazySingleton<_i920.GetUniversitiesUseCase>(

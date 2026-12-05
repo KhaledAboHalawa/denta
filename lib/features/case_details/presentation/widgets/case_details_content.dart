@@ -17,11 +17,13 @@ class CaseDetailsContent extends StatelessWidget {
     required this.data,
     required this.selectedTab,
     required this.onTabChanged,
+    required this.onLogSession,
   });
 
   final CaseDetailsWithStatusEntity data;
   final CaseDetailsTab selectedTab;
   final ValueChanged<CaseDetailsTab> onTabChanged;
+  final VoidCallback onLogSession;
 
   @override
   Widget build(BuildContext context) {
@@ -70,8 +72,7 @@ class CaseDetailsContent extends StatelessWidget {
           LogSessionFooter(
             canLogSession: data.canLogSession,
             appointment: details.appointment,
-            // TODO: open the log session flow once it exists.
-            onLogSession: () {},
+            onLogSession: onLogSession,
           ),
         ],
       ),
