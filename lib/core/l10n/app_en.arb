@@ -391,9 +391,9 @@
   "requestCaseSupervisorHelper": "Shown to patients so they know a dentist is supervising.",
   "requestCasePhotosLabel": "Similar past cases",
   "requestCasePhotosUpload": "Upload similar case photos",
-  "requestCasePhotosNote": "Only upload photos where the patient can't be identified, or who gave consent.",
+  "photosPrivacyNote": "Only upload photos where the patient can't be identified, or who gave consent.",
   "requestCaseSubmit": "Submit Request",
-  "requestCaseRequiredError": "This field is required",
+  "thisFieldRequiredError": "This field is required",
   "requestCaseLoadCaseTypesFailed": "Couldn't load case types. Tap to retry.",
   "requestCaseSubmitFailed": "Couldn't send your request. Please try again.",
   "requestSubmittedTitle": "Request Submitted",
@@ -423,5 +423,18 @@
       }
     }
   },
-  "caseDetailsLoadFailed": "Couldn't load the case. Tap to retry."
+  "caseDetailsLoadFailed": "Couldn't load the case. Tap to retry.",
+  "logSessionNoteLabel": "What was done today?",
+  "logSessionNoteHint": "e.g. completed the access cavity and...",
+  "logSessionPhotosLabel": "Session photos",
+  "logSessionPhotosUpload": "Upload photos here",
+  "logSessionExtraVisitNeeded": "Extra visit is needed",
+  "logSessionSelectDayAndTime": "Select day and time",
+  "logSessionPatientNotified": "Your patient will be notified",
+  "logSessionNextAppointmentError": "Choose a day and time in the future",
+  "saveAndUpdate": "Save and Update",
+  "completeAndRefer": "Complete And Refer",
+  "completeCase": "Complete Case",
+  "logSessionSaved": "Session saved",
+  "logSessionFailed": "Couldn't save the session. Please try again."
 }

@@ -37,7 +37,7 @@ const List<Map<String, dynamic>> _mockCases = [
     'patientName': 'Salma Rashed',
     'clinicName': 'Alexandria Clinic',
     'nextAppointment': '2026-12-02T15:00:00',
-    'currentVisit': 4,
+    'currentVisit': 6,
     'totalVisits': 6,
   },
   {

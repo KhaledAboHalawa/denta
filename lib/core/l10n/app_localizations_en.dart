@@ -830,14 +830,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get requestCasePhotosUpload => 'Upload similar case photos';
 
   @override
-  String get requestCasePhotosNote =>
+  String get photosPrivacyNote =>
       'Only upload photos where the patient can\'t be identified, or who gave consent.';
 
   @override
   String get requestCaseSubmit => 'Submit Request';
 
   @override
-  String get requestCaseRequiredError => 'This field is required';
+  String get thisFieldRequiredError => 'This field is required';
 
   @override
   String get requestCaseLoadCaseTypesFailed =>
@@ -893,4 +893,45 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get caseDetailsLoadFailed => 'Couldn\'t load the case. Tap to retry.';
+
+  @override
+  String get logSessionNoteLabel => 'What was done today?';
+
+  @override
+  String get logSessionNoteHint => 'e.g. completed the access cavity and...';
+
+  @override
+  String get logSessionPhotosLabel => 'Session photos';
+
+  @override
+  String get logSessionPhotosUpload => 'Upload photos here';
+
+  @override
+  String get logSessionExtraVisitNeeded => 'Extra visit is needed';
+
+  @override
+  String get logSessionSelectDayAndTime => 'Select day and time';
+
+  @override
+  String get logSessionPatientNotified => 'Your patient will be notified';
+
+  @override
+  String get logSessionNextAppointmentError =>
+      'Choose a day and time in the future';
+
+  @override
+  String get saveAndUpdate => 'Save and Update';
+
+  @override
+  String get completeAndRefer => 'Complete And Refer';
+
+  @override
+  String get completeCase => 'Complete Case';
+
+  @override
+  String get logSessionSaved => 'Session saved';
+
+  @override
+  String get logSessionFailed =>
+      'Couldn\'t save the session. Please try again.';
 }

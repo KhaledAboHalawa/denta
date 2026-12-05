@@ -12,6 +12,8 @@ import '../../features/request_case/presentation/screens/request_case_screen.dar
 import '../../features/request_case/presentation/screens/request_submitted_screen.dart';
 import '../../features/onboarding/domain/use_case/get_onboarding_status_use_case.dart';
 import '../../features/case_details/presentation/screens/case_details_screen.dart';
+import '../../features/log_session/presentation/screens/log_session_screen.dart';
+import '../../features/log_session/presentation/utils/log_session_args.dart';
 import '../../features/questionnaire/presentation/screens/questionnaire_screen.dart';
 import '../../features/register/presentation/screens/register_screen.dart';
 import '../../features/sign_in/presentation/screens/sign_in_screen.dart';
@@ -137,6 +139,17 @@ final GoRouter router = GoRouter(
       pageBuilder: (context, state) => CupertinoPage(
         key: state.pageKey,
         child: CaseDetailsScreen(caseId: state.pathParameters['id']!),
+      ),
+    ),
+    GoRoute(
+      path: '${RoutePaths.logSessionPath}/:id',
+      name: RoutePaths.logSessionPath,
+      // The form needs the visit numbers that came in `extra`.
+      redirect: (context, state) =>
+          state.extra is LogSessionArgs ? null : RoutePaths.mainPath,
+      pageBuilder: (context, state) => CupertinoPage(
+        key: state.pageKey,
+        child: LogSessionScreen(args: state.extra as LogSessionArgs),
       ),
     ),
   ],

@@ -1,6 +1,8 @@
 import 'package:denta/core/di/dependency_injection.dart';
 import 'package:denta/core/l10n/app_localizations.dart';
 import 'package:denta/core/widgets/custom_app_bar.dart';
+import 'package:denta/features/log_session/presentation/utils/log_session_args.dart';
+import 'package:denta/features/log_session/presentation/utils/log_session_navigation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:skeletonizer/skeletonizer.dart';
@@ -44,6 +46,22 @@ class CaseDetailsScreen extends StatelessWidget {
                   onTabChanged: (tab) => context
                       .read<CaseDetailsCubit>()
                       .doIntent(CaseDetailsSelectTabEvent(tab)),
+                  onLogSession: () async {
+                    final details = state.details.data?.details;
+                    if (details == null) return;
+                    final saved = await context.openLogSession(
+                      LogSessionArgs(
+                        caseId: details.id,
+                        currentVisit: details.currentVisit,
+                        totalVisits: details.totalVisits,
+                      ),
+                    );
+                    if (saved == true && context.mounted) {
+                      context.read<CaseDetailsCubit>().doIntent(
+                        CaseDetailsLoadEvent(caseId),
+                      );
+                    }
+                  },
                 ),
               );
             },

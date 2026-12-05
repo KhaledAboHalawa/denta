@@ -1,9 +1,8 @@
 import 'package:denta/core/l10n/app_localizations.dart';
 import 'package:denta/core/theme/app_colors.dart';
 import 'package:denta/core/theme/app_typography.dart';
+import 'package:denta/core/widgets/case_text_field.dart';
 import 'package:material_ui/material_ui.dart';
-
-import 'case_text_field.dart';
 
 /// Text field with an "Add" button inside it, used for keywords and patient
 /// questions. The field clears itself after an item is added.

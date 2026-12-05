@@ -1538,11 +1538,11 @@ abstract class AppLocalizations {
   /// **'Upload similar case photos'**
   String get requestCasePhotosUpload;
 
-  /// No description provided for @requestCasePhotosNote.
+  /// No description provided for @photosPrivacyNote.
   ///
   /// In en, this message translates to:
   /// **'Only upload photos where the patient can\'t be identified, or who gave consent.'**
-  String get requestCasePhotosNote;
+  String get photosPrivacyNote;
 
   /// No description provided for @requestCaseSubmit.
   ///
@@ -1550,11 +1550,11 @@ abstract class AppLocalizations {
   /// **'Submit Request'**
   String get requestCaseSubmit;
 
-  /// No description provided for @requestCaseRequiredError.
+  /// No description provided for @thisFieldRequiredError.
   ///
   /// In en, this message translates to:
   /// **'This field is required'**
-  String get requestCaseRequiredError;
+  String get thisFieldRequiredError;
 
   /// No description provided for @requestCaseLoadCaseTypesFailed.
   ///
@@ -1651,6 +1651,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t load the case. Tap to retry.'**
   String get caseDetailsLoadFailed;
+
+  /// No description provided for @logSessionNoteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'What was done today?'**
+  String get logSessionNoteLabel;
+
+  /// No description provided for @logSessionNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. completed the access cavity and...'**
+  String get logSessionNoteHint;
+
+  /// No description provided for @logSessionPhotosLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Session photos'**
+  String get logSessionPhotosLabel;
+
+  /// No description provided for @logSessionPhotosUpload.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload photos here'**
+  String get logSessionPhotosUpload;
+
+  /// No description provided for @logSessionExtraVisitNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra visit is needed'**
+  String get logSessionExtraVisitNeeded;
+
+  /// No description provided for @logSessionSelectDayAndTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Select day and time'**
+  String get logSessionSelectDayAndTime;
+
+  /// No description provided for @logSessionPatientNotified.
+  ///
+  /// In en, this message translates to:
+  /// **'Your patient will be notified'**
+  String get logSessionPatientNotified;
+
+  /// No description provided for @logSessionNextAppointmentError.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a day and time in the future'**
+  String get logSessionNextAppointmentError;
+
+  /// No description provided for @saveAndUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Save and Update'**
+  String get saveAndUpdate;
+
+  /// No description provided for @completeAndRefer.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete And Refer'**
+  String get completeAndRefer;
+
+  /// No description provided for @completeCase.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete Case'**
+  String get completeCase;
+
+  /// No description provided for @logSessionSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Session saved'**
+  String get logSessionSaved;
+
+  /// No description provided for @logSessionFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save the session. Please try again.'**
+  String get logSessionFailed;
 }
 
 class _AppLocalizationsDelegate
