@@ -1,5 +1,6 @@
 import 'package:denta/core/config/base_state/base_state.dart';
 import 'package:denta/features/log_session/domain/entities/log_session_field.dart';
+import 'package:denta/features/log_session/domain/entities/log_session_outcome.dart';
 import 'package:denta/features/log_session/domain/entities/log_session_params.dart';
 import 'package:denta/features/log_session/domain/usecases/log_session_rules_use_case.dart';
 import 'package:denta/features/log_session/domain/usecases/submit_log_session_use_case.dart';
@@ -100,7 +101,7 @@ class LogSessionCubit extends Cubit<LogSessionState> {
     );
   }
 
-  void _submit() async {
+  void _submit(bool referCase) async {
     if (state.submitResponse.isLoading) return;
     final invalidFields = logSessionRulesUseCase.validate(
       state.params,
@@ -110,15 +111,21 @@ class LogSessionCubit extends Cubit<LogSessionState> {
       emit(state.copyWith(showErrors: true, invalidFields: invalidFields));
       return;
     }
-    emit(state.copyWith(submitResponse: const BaseState.loading()));
+    emit(
+      state.copyWith(
+        submitResponse: const BaseState.loading(),
+        submittingReferral: referCase,
+      ),
+    );
     final result = await submitLogSessionUseCase(
       state.params,
       isFinalVisit: state.isFinalVisit,
+      referCase: referCase,
     );
     if (isClosed) return;
     result.when(
-      success: (_) =>
-          emit(state.copyWith(submitResponse: const BaseState.success(true))),
+      success: (outcome) =>
+          emit(state.copyWith(submitResponse: BaseState.success(outcome))),
       error: (fail) =>
           emit(state.copyWith(submitResponse: BaseState.error(fail.message))),
     );

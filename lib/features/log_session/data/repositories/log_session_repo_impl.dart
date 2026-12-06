@@ -13,9 +13,10 @@ class LogSessionRepoImpl implements LogSessionRepo {
   Future<Result<bool>> logSession(
     LogSessionParams params, {
     required bool completeCase,
+    required bool referCase,
   }) async {
     return await logSessionDataSource.logSession(
-      params.toModel(completeCase: completeCase),
+      params.toModel(completeCase: completeCase, referCase: referCase),
     );
   }
 }

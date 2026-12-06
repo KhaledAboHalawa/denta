@@ -17,4 +17,6 @@ abstract class RoutePaths {
   static const String requestSubmittedPath = '/request_submitted';
   static const String caseDetailsPath = '/case_details';
   static const String logSessionPath = '/log_session';
+  static const String caseCompletedPath = '/case_completed';
+  static const String referralRequestedPath = '/referral_requested';
 }

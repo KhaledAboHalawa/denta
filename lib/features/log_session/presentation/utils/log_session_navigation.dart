@@ -12,4 +12,13 @@ extension LogSessionNavigation on BuildContext {
     pathParameters: {'id': args.caseId},
     extra: args,
   );
+
+  /// Confirmation after the last session completed the case. Replaces the
+  /// form, so back does not return to a form that was already submitted.
+  void openCaseCompleted() =>
+      pushReplacementNamed(RoutePaths.caseCompletedPath);
+
+  /// Confirmation after the patient was asked to consent to a referral.
+  void openReferralRequested() =>
+      pushReplacementNamed(RoutePaths.referralRequestedPath);
 }

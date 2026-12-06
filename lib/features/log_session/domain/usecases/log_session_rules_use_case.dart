@@ -1,5 +1,6 @@
 import 'package:denta/features/log_session/domain/entities/log_session_field.dart';
 import 'package:denta/features/log_session/domain/entities/log_session_limits.dart';
+import 'package:denta/features/log_session/domain/entities/log_session_outcome.dart';
 import 'package:denta/features/log_session/domain/entities/log_session_params.dart';
 import 'package:injectable/injectable.dart';
 
@@ -23,6 +24,24 @@ class LogSessionRulesUseCase {
     required bool isFinalVisit,
     required bool extraVisitNeeded,
   }) => isFinalVisit && !extraVisitNeeded;
+
+  /// What saving the session leads to. [referCase] only counts when the
+  /// session completes the case.
+  LogSessionOutcome outcomeOf({
+    required bool isFinalVisit,
+    required bool extraVisitNeeded,
+    required bool referCase,
+  }) {
+    if (!shouldCompleteCase(
+      isFinalVisit: isFinalVisit,
+      extraVisitNeeded: extraVisitNeeded,
+    )) {
+      return LogSessionOutcome.sessionSaved;
+    }
+    return referCase
+        ? LogSessionOutcome.referralRequested
+        : LogSessionOutcome.caseCompleted;
+  }
 
   /// The fields of [params] that are missing or invalid. Empty means the
   /// session can be saved. Photos are optional.

@@ -268,7 +268,7 @@
   "requestCaseSubmitFailed": "تعذّر إرسال طلبك. حاول مرة أخرى.",
   "requestSubmittedTitle": "تم إرسال الطلب",
   "requestSubmittedMessage": "نبحث عن مريض مناسب. سيصلك إشعار فور أن نجده.",
-  "requestSubmittedBackToHome": "العودة إلى الرئيسية",
+  "backToHome": "العودة إلى الرئيسية",
   "requestSubmittedViewPending": "عرض المطابقات المعلقة",
   "caseDetailsTitle": "تفاصيل الحالة",
   "nextAppointmentTitle": "الموعد القادم",
@@ -292,5 +292,10 @@
   "completeAndRefer": "إكمال وإحالة",
   "completeCase": "إكمال الحالة",
   "logSessionSaved": "تم حفظ الجلسة",
-  "logSessionFailed": "تعذّر حفظ الجلسة. حاول مرة أخرى."
+  "logSessionFailed": "تعذّر حفظ الجلسة. حاول مرة أخرى.",
+  "caseCompletedTitle": "تم إكمال الحالة بنجاح!",
+  "caseCompletedMessage": "تم إكمال هذه الحالة وحفظها في ملفك الشخصي. يرجى تقييم تجربتك مع المريض.",
+  "referralConsentTitle": "تم طلب موافقة الإحالة",
+  "referralConsentMessage": "اكتملت جلستك. تم طلب موافقة المريض، وسيصلك إشعار فور موافقته.",
+  "ratePatient": "قيّم المريض"
 }

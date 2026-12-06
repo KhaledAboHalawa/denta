@@ -10,6 +10,7 @@ class LogSessionState extends Equatable {
     this.needsNextAppointment = true,
     this.invalidFields = const {},
     this.showErrors = false,
+    this.submittingReferral = false,
   });
 
   const LogSessionState.initial()
@@ -32,8 +33,11 @@ class LogSessionState extends Equatable {
   /// Turns on inline errors after a failed submit.
   final bool showErrors;
 
-  /// Success here means the session was saved.
-  final BaseState<bool> submitResponse;
+  /// Success carries what saving the session led to.
+  final BaseState<LogSessionOutcome> submitResponse;
+
+  /// Whether the submit in progress is the "Complete And Refer" one.
+  final bool submittingReferral;
 
   bool hasError(LogSessionField field) =>
       showErrors && invalidFields.contains(field);
@@ -46,7 +50,8 @@ class LogSessionState extends Equatable {
     bool? needsNextAppointment,
     Set<LogSessionField>? invalidFields,
     bool? showErrors,
-    BaseState<bool>? submitResponse,
+    BaseState<LogSessionOutcome>? submitResponse,
+    bool? submittingReferral,
   }) {
     return LogSessionState(
       params: params ?? this.params,
@@ -57,6 +62,7 @@ class LogSessionState extends Equatable {
       invalidFields: invalidFields ?? this.invalidFields,
       showErrors: showErrors ?? this.showErrors,
       submitResponse: submitResponse ?? this.submitResponse,
+      submittingReferral: submittingReferral ?? this.submittingReferral,
     );
   }
 
@@ -70,5 +76,6 @@ class LogSessionState extends Equatable {
     invalidFields,
     showErrors,
     submitResponse,
+    submittingReferral,
   ];
 }
