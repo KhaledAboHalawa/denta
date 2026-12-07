@@ -855,7 +855,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'We\'re looking for a matching patient. You\'ll get a notification as soon as we find one.';
 
   @override
-  String get requestSubmittedBackToHome => 'Back To Home';
+  String get backToHome => 'Back To Home';
 
   @override
   String get requestSubmittedViewPending => 'View Pending Matches';
@@ -934,4 +934,21 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get logSessionFailed =>
       'Couldn\'t save the session. Please try again.';
+
+  @override
+  String get caseCompletedTitle => 'Case Completed Successfully!';
+
+  @override
+  String get caseCompletedMessage =>
+      'This case has been completed and saved to your profile. Please rate your experience with the patient.';
+
+  @override
+  String get referralConsentTitle => 'Referral Consent Requested';
+
+  @override
+  String get referralConsentMessage =>
+      'Your session is complete. The patient has been asked for consent, you\'ll be notified once they approve.';
+
+  @override
+  String get ratePatient => 'Rate Patient';
 }

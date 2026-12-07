@@ -853,7 +853,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'نبحث عن مريض مناسب. سيصلك إشعار فور أن نجده.';
 
   @override
-  String get requestSubmittedBackToHome => 'العودة إلى الرئيسية';
+  String get backToHome => 'العودة إلى الرئيسية';
 
   @override
   String get requestSubmittedViewPending => 'عرض المطابقات المعلقة';
@@ -931,4 +931,21 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get logSessionFailed => 'تعذّر حفظ الجلسة. حاول مرة أخرى.';
+
+  @override
+  String get caseCompletedTitle => 'تم إكمال الحالة بنجاح!';
+
+  @override
+  String get caseCompletedMessage =>
+      'تم إكمال هذه الحالة وحفظها في ملفك الشخصي. يرجى تقييم تجربتك مع المريض.';
+
+  @override
+  String get referralConsentTitle => 'تم طلب موافقة الإحالة';
+
+  @override
+  String get referralConsentMessage =>
+      'اكتملت جلستك. تم طلب موافقة المريض، وسيصلك إشعار فور موافقته.';
+
+  @override
+  String get ratePatient => 'قيّم المريض';
 }

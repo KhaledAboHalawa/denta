@@ -1580,11 +1580,11 @@ abstract class AppLocalizations {
   /// **'We\'re looking for a matching patient. You\'ll get a notification as soon as we find one.'**
   String get requestSubmittedMessage;
 
-  /// No description provided for @requestSubmittedBackToHome.
+  /// No description provided for @backToHome.
   ///
   /// In en, this message translates to:
   /// **'Back To Home'**
-  String get requestSubmittedBackToHome;
+  String get backToHome;
 
   /// No description provided for @requestSubmittedViewPending.
   ///
@@ -1729,6 +1729,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t save the session. Please try again.'**
   String get logSessionFailed;
+
+  /// No description provided for @caseCompletedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Case Completed Successfully!'**
+  String get caseCompletedTitle;
+
+  /// No description provided for @caseCompletedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This case has been completed and saved to your profile. Please rate your experience with the patient.'**
+  String get caseCompletedMessage;
+
+  /// No description provided for @referralConsentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Referral Consent Requested'**
+  String get referralConsentTitle;
+
+  /// No description provided for @referralConsentMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session is complete. The patient has been asked for consent, you\'ll be notified once they approve.'**
+  String get referralConsentMessage;
+
+  /// No description provided for @ratePatient.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate Patient'**
+  String get ratePatient;
 }
 
 class _AppLocalizationsDelegate
