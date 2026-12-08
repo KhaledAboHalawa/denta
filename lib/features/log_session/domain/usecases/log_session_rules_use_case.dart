@@ -9,7 +9,7 @@ import 'package:injectable/injectable.dart';
 class LogSessionRulesUseCase {
   /// The last planned visit of the case.
   bool isFinalVisit({required int currentVisit, required int totalVisits}) =>
-      currentVisit >= totalVisits;
+      totalVisits - currentVisit <= 1;
 
   /// Every visit but the last schedules the next one. The last one does
   /// only if an extra visit is needed.
