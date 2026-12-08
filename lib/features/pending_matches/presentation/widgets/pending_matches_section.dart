@@ -10,9 +10,7 @@ import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/routing/route_paths.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_typography.dart';
-import '../../../../core/widgets/custom_button.dart';
 import '../../domain/entities/pending_match_entity.dart';
-import '../../../request_case/presentation/utils/request_case_navigation.dart';
 import '../cubit/pending_matches_cubit.dart';
 import '../utils/pending_match_navigation.dart';
 import '../utils/pending_match_placeholders.dart';
@@ -95,9 +93,7 @@ class _Preview extends StatelessWidget {
   final int previewCount;
   final bool showRequestNewCase;
 
-  static const double _buttonHeight = 56;
   static const double _buttonBottomGap = 8;
-  static const double _fadeExtent = 40;
 
   @override
   Widget build(BuildContext context) {
@@ -105,13 +101,14 @@ class _Preview extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final locale = Localizations.localeOf(context).toString();
     final preview = matches.take(previewCount).toList();
-    final bottomInset = MediaQuery.of(context).padding.bottom;
 
-    return Column(
-      children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: Row(
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        spacing: 12,
+        children: [
+          Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Row(
@@ -157,85 +154,27 @@ class _Preview extends StatelessWidget {
               ),
             ],
           ),
-        ),
-        const SizedBox(height: 16),
-        Expanded(
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              if (preview.isEmpty)
-                Center(
-                  child: Text(
-                    l10n.pendingMatchesEmpty,
-                    style: context.text.bodyDefault,
-                  ),
-                )
-              else
-                ListView.separated(
-                  // Leave room under the last card so it can scroll clear of
-                  // the floating button.
-                  padding: EdgeInsets.fromLTRB(
-                    20,
-                    0,
-                    20,
-                    showRequestNewCase
-                        ? _buttonHeight + bottomInset + _buttonBottomGap + 16
-                        : 0,
-                  ),
-                  itemCount: preview.length,
-                  separatorBuilder: (_, _) => const SizedBox(height: 12),
-                  itemBuilder: (context, index) {
-                    final match = preview[index];
-                    return PendingMatchCard(
-                      match: match,
-                      onViewDetails: () => context.openMatchDetails(match.id),
-                      onEdit: () => context.editMatch(match.id),
-                    );
-                  },
-                ),
-              if (showRequestNewCase)
-                // Soft fade so cards dissolve under the floating button.
-                PositionedDirectional(
-                  start: 0,
-                  end: 0,
-                  bottom: 0,
-                  child: IgnorePointer(
-                    child: Container(
-                      height:
-                          _buttonHeight +
-                          bottomInset +
-                          _buttonBottomGap +
-                          _fadeExtent,
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                          colors: [
-                            colors.background.withValues(alpha: 0),
-                            colors.background,
-                          ],
-                          stops: const [0, 0.2],
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              if (showRequestNewCase)
-                PositionedDirectional(
-                  start: 20,
-                  end: 20,
-                  bottom: bottomInset + _buttonBottomGap,
-                  child: CustomButton(
-                    isLoading: false,
-                    height: _buttonHeight,
-                    title: l10n.requestNewCase,
-                    onPressed: () => context.openRequestCase(),
-                  ),
-                ),
-            ],
+          if (preview.isEmpty)
+            Center(
+              child: Text(
+                l10n.pendingMatchesEmpty,
+                style: context.text.bodyDefault,
+              ),
+            )
+          else
+            ...preview.map(
+              (e) => PendingMatchCard(
+                match: e,
+                onViewDetails: () => context.openMatchDetails(e.id),
+                onEdit: () => context.editMatch(e.id),
+              ),
+            ),
+          SizedBox(
+            height:
+                56 + MediaQuery.of(context).padding.bottom + _buttonBottomGap,
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
