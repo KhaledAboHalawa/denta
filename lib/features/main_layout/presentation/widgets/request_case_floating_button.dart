@@ -37,6 +37,15 @@ class _RequestCaseFloatingButtonState extends State<RequestCaseFloatingButton> {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(isExpanded ? 12 : 28),
               color: context.appColors.primary,
+              boxShadow: [
+                BoxShadow(
+                  color: context.appColors.primary.withAlpha(
+                    (2.55 * 35).toInt(),
+                  ),
+                  blurRadius: 7,
+                  offset: const Offset(0, 3),
+                ),
+              ],
             ),
             child: AnimatedSwitcher(
               duration: const Duration(milliseconds: 300),
