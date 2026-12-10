@@ -35,6 +35,30 @@ import '../../features/case_details/domain/usecases/get_case_details_use_case.da
     as _i169;
 import '../../features/case_details/presentation/cubit/case_details_cubit.dart'
     as _i930;
+import '../../features/chat/data/datasources/chat_local_data_source.dart'
+    as _i94;
+import '../../features/chat/data/datasources/chat_realtime_data_source.dart'
+    as _i358;
+import '../../features/chat/data/datasources/chat_remote_data_source.dart'
+    as _i980;
+import '../../features/chat/data/datasources/mock_chat_realtime_data_source.dart'
+    as _i129;
+import '../../features/chat/data/repositories/chat_repo_impl.dart' as _i250;
+import '../../features/chat/domain/repositories/chat_repo.dart' as _i829;
+import '../../features/chat/domain/usecases/flush_outbox_use_case.dart'
+    as _i116;
+import '../../features/chat/domain/usecases/get_cached_messages_use_case.dart'
+    as _i1024;
+import '../../features/chat/domain/usecases/mark_seen_use_case.dart' as _i36;
+import '../../features/chat/domain/usecases/observe_chat_events_use_case.dart'
+    as _i581;
+import '../../features/chat/domain/usecases/refresh_messages_use_case.dart'
+    as _i683;
+import '../../features/chat/domain/usecases/send_attachment_use_case.dart'
+    as _i968;
+import '../../features/chat/domain/usecases/send_message_use_case.dart'
+    as _i500;
+import '../../features/chat/presentation/cubit/chat_cubit.dart' as _i305;
 import '../../features/forgot_password/presentation/bloc/forgot_password_bloc.dart'
     as _i161;
 import '../../features/log_session/data/datasources/log_session_data_source.dart'
@@ -94,7 +118,7 @@ import '../../features/questionnaire/domain/repositories/questionnaire_repo.dart
 import '../../features/questionnaire/domain/usecases/get_universities_use_case.dart'
     as _i920;
 import '../../features/questionnaire/domain/usecases/save_profile_extras_use_case.dart'
-    as _i500;
+    as _i501;
 import '../../features/questionnaire/domain/usecases/submit_verification_info_use_case.dart'
     as _i672;
 import '../../features/questionnaire/presentation/cubit/questionnaire_cubit.dart'
@@ -152,6 +176,12 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i329.CaseDetailsDataSource>(
       () => _i329.CaseDetailsDataSource(),
     );
+    gh.lazySingleton<_i94.ChatLocalDataSource>(
+      () => _i94.ChatLocalDataSource(),
+    );
+    gh.lazySingleton<_i980.ChatRemoteDataSource>(
+      () => _i980.ChatRemoteDataSource(),
+    );
     gh.lazySingleton<_i161.ForgotPasswordCubit>(
       () => _i161.ForgotPasswordCubit(),
     );
@@ -177,6 +207,9 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i561.ValidateCaseRequestUseCase(),
     );
     gh.lazySingleton<_i640.SignInCubit>(() => _i640.SignInCubit());
+    gh.lazySingleton<_i358.ChatRealtimeDataSource>(
+      () => _i129.MockChatRealtimeDataSource(),
+    );
     gh.factory<String>(() => registerModule.baseUrl, instanceName: 'BaseUrl');
     gh.lazySingleton<_i563.NotificationsRepository>(
       () => _i201.NotificationsRepositoryImpl(
@@ -191,6 +224,13 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i256.CaseDetailsRepo>(
       () => _i1064.CaseDetailsRepoImpl(
         caseDetailsDataSource: gh<_i329.CaseDetailsDataSource>(),
+      ),
+    );
+    gh.lazySingleton<_i829.ChatRepo>(
+      () => _i250.ChatRepoImpl(
+        chatLocalDataSource: gh<_i94.ChatLocalDataSource>(),
+        chatRemoteDataSource: gh<_i980.ChatRemoteDataSource>(),
+        chatRealtimeDataSource: gh<_i358.ChatRealtimeDataSource>(),
       ),
     );
     gh.lazySingleton<_i945.QuestionnaireDataSource>(
@@ -250,6 +290,27 @@ extension GetItInjectableX on _i174.GetIt {
         requestCaseDataSource: gh<_i243.RequestCaseDataSource>(),
       ),
     );
+    gh.lazySingleton<_i116.FlushOutboxUseCase>(
+      () => _i116.FlushOutboxUseCase(chatRepo: gh<_i829.ChatRepo>()),
+    );
+    gh.lazySingleton<_i1024.GetCachedMessagesUseCase>(
+      () => _i1024.GetCachedMessagesUseCase(chatRepo: gh<_i829.ChatRepo>()),
+    );
+    gh.lazySingleton<_i36.MarkSeenUseCase>(
+      () => _i36.MarkSeenUseCase(chatRepo: gh<_i829.ChatRepo>()),
+    );
+    gh.lazySingleton<_i581.ObserveChatEventsUseCase>(
+      () => _i581.ObserveChatEventsUseCase(chatRepo: gh<_i829.ChatRepo>()),
+    );
+    gh.lazySingleton<_i683.RefreshMessagesUseCase>(
+      () => _i683.RefreshMessagesUseCase(chatRepo: gh<_i829.ChatRepo>()),
+    );
+    gh.lazySingleton<_i968.SendAttachmentUseCase>(
+      () => _i968.SendAttachmentUseCase(chatRepo: gh<_i829.ChatRepo>()),
+    );
+    gh.lazySingleton<_i500.SendMessageUseCase>(
+      () => _i500.SendMessageUseCase(chatRepo: gh<_i829.ChatRepo>()),
+    );
     gh.lazySingleton<_i277.ActiveCasesRepo>(
       () => _i364.ActiveCasesRepoImpl(
         activeCasesDataSource: gh<_i663.ActiveCasesDataSource>(),
@@ -280,8 +341,8 @@ extension GetItInjectableX on _i174.GetIt {
         questionnaireRepo: gh<_i1006.QuestionnaireRepo>(),
       ),
     );
-    gh.lazySingleton<_i500.SaveProfileExtrasUseCase>(
-      () => _i500.SaveProfileExtrasUseCase(
+    gh.lazySingleton<_i501.SaveProfileExtrasUseCase>(
+      () => _i501.SaveProfileExtrasUseCase(
         questionnaireRepo: gh<_i1006.QuestionnaireRepo>(),
       ),
     );
@@ -311,7 +372,7 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i876.QuestionnaireCubit(
         gh<_i920.GetUniversitiesUseCase>(),
         gh<_i672.SubmitVerificationInfoUseCase>(),
-        gh<_i500.SaveProfileExtrasUseCase>(),
+        gh<_i501.SaveProfileExtrasUseCase>(),
       ),
     );
     gh.lazySingleton<_i771.RegisterBloc>(
@@ -331,6 +392,17 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i327.SubmitCaseRequestUseCase>(
       () => _i327.SubmitCaseRequestUseCase(
         requestCaseRepo: gh<_i772.RequestCaseRepo>(),
+      ),
+    );
+    gh.factory<_i305.ChatCubit>(
+      () => _i305.ChatCubit(
+        observeChatEventsUseCase: gh<_i581.ObserveChatEventsUseCase>(),
+        getCachedMessagesUseCase: gh<_i1024.GetCachedMessagesUseCase>(),
+        refreshMessagesUseCase: gh<_i683.RefreshMessagesUseCase>(),
+        sendMessageUseCase: gh<_i500.SendMessageUseCase>(),
+        flushOutboxUseCase: gh<_i116.FlushOutboxUseCase>(),
+        sendAttachmentUseCase: gh<_i968.SendAttachmentUseCase>(),
+        markSeenUseCase: gh<_i36.MarkSeenUseCase>(),
       ),
     );
     gh.lazySingleton<_i724.GetActiveCasesUseCase>(

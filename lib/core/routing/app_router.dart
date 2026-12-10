@@ -12,7 +12,11 @@ import '../../features/request_case/presentation/screens/request_case_screen.dar
 import '../../features/request_case/presentation/screens/request_submitted_screen.dart';
 import '../../features/onboarding/domain/use_case/get_onboarding_status_use_case.dart';
 import '../../features/case_details/presentation/screens/case_details_screen.dart';
+import '../../features/chat/presentation/screens/chat_screen.dart';
+import '../../features/chat/presentation/utils/chat_args.dart';
+import '../../features/log_session/presentation/screens/case_completed_screen.dart';
 import '../../features/log_session/presentation/screens/log_session_screen.dart';
+import '../../features/log_session/presentation/screens/referral_requested_screen.dart';
 import '../../features/log_session/presentation/utils/log_session_args.dart';
 import '../../features/questionnaire/presentation/screens/questionnaire_screen.dart';
 import '../../features/register/presentation/screens/register_screen.dart';
@@ -150,6 +154,31 @@ final GoRouter router = GoRouter(
       pageBuilder: (context, state) => CupertinoPage(
         key: state.pageKey,
         child: LogSessionScreen(args: state.extra as LogSessionArgs),
+      ),
+    ),
+    GoRoute(
+      path: '${RoutePaths.chatPath}/:id',
+      name: RoutePaths.chatPath,
+      // The chat needs the patient's name that came in `extra`.
+      redirect: (context, state) =>
+          state.extra is ChatArgs ? null : RoutePaths.mainPath,
+      pageBuilder: (context, state) => CupertinoPage(
+        key: state.pageKey,
+        child: ChatScreen(args: state.extra as ChatArgs),
+      ),
+    ),
+    GoRoute(
+      path: RoutePaths.caseCompletedPath,
+      name: RoutePaths.caseCompletedPath,
+      pageBuilder: (context, state) =>
+          CupertinoPage(key: state.pageKey, child: const CaseCompletedScreen()),
+    ),
+    GoRoute(
+      path: RoutePaths.referralRequestedPath,
+      name: RoutePaths.referralRequestedPath,
+      pageBuilder: (context, state) => CupertinoPage(
+        key: state.pageKey,
+        child: const ReferralRequestedScreen(),
       ),
     ),
   ],

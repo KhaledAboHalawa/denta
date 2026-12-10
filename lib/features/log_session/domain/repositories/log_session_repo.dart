@@ -5,5 +5,6 @@ abstract class LogSessionRepo {
   Future<Result<bool>> logSession(
     LogSessionParams params, {
     required bool completeCase,
+    required bool referCase,
   });
 }

@@ -6,8 +6,8 @@ import 'package:injectable/injectable.dart';
 
 /// NOTE: mock until the backend contract is available. Assumed endpoint:
 /// `POST /student/cases/{caseId}/sessions` (multipart: `note`, `photos`,
-/// `nextAppointment` (ISO 8601, optional), `completeCase`). Keep every
-/// change here, in this one file.
+/// `nextAppointment` (ISO 8601, optional), `completeCase`, `referCase`).
+/// Keep every change here, in this one file.
 @lazySingleton
 class LogSessionDataSource {
   Future<Result<bool>> logSession(LogSessionRequestModel params) async {

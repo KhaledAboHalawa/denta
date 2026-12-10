@@ -18,12 +18,14 @@ class CaseDetailsContent extends StatelessWidget {
     required this.selectedTab,
     required this.onTabChanged,
     required this.onLogSession,
+    required this.onOpenChat,
   });
 
   final CaseDetailsWithStatusEntity data;
   final CaseDetailsTab selectedTab;
   final ValueChanged<CaseDetailsTab> onTabChanged;
   final VoidCallback onLogSession;
+  final VoidCallback onOpenChat;
 
   @override
   Widget build(BuildContext context) {
@@ -41,8 +43,7 @@ class CaseDetailsContent extends StatelessWidget {
             currentVisit: details.currentVisit,
             totalVisits: details.totalVisits,
             progress: data.progress,
-            // TODO: open the chat with the patient once it exists.
-            patientTrailing: MessagePatientButton(onTap: () {}),
+            patientTrailing: MessagePatientButton(onTap: onOpenChat),
           ),
           const SizedBox(height: 20),
           NextAppointmentCard(

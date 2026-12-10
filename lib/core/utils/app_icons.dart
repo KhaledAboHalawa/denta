@@ -45,4 +45,9 @@ class AppIcons {
   static const String users = "assets/icons/users.svg";
   static const String messageSquareText =
       "assets/icons/message-square-text.svg";
+  static const String hourglass = "assets/icons/hourglass.svg";
+  static const String checkCheck = "assets/icons/check-check.svg";
+  static const String paperclip = "assets/icons/paperclip.svg";
+  static const String send = "assets/icons/send.svg";
+  static const String fileText = "assets/icons/file-text.svg";
 }

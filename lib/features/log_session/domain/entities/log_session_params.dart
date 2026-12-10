@@ -36,13 +36,17 @@ class LogSessionParams extends Equatable {
     );
   }
 
-  LogSessionRequestModel toModel({required bool completeCase}) {
+  LogSessionRequestModel toModel({
+    required bool completeCase,
+    required bool referCase,
+  }) {
     return LogSessionRequestModel(
       caseId: caseId,
       note: note,
       photoPaths: photoPaths,
       nextAppointment: nextAppointment,
       completeCase: completeCase,
+      referCase: referCase,
     );
   }
 

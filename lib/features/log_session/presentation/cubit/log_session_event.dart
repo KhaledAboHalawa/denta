@@ -14,7 +14,7 @@ sealed class LogSessionEvent extends Equatable {
     required T Function(String path) removePhoto,
     required T Function(DateTime value) selectNextAppointment,
     required T Function(bool value) toggleExtraVisit,
-    required T Function() submit,
+    required T Function(bool referCase) submit,
   }) {
     return switch (this) {
       LogSessionStartedEvent event => started(
@@ -29,7 +29,7 @@ sealed class LogSessionEvent extends Equatable {
         event.value,
       ),
       LogSessionToggleExtraVisitEvent event => toggleExtraVisit(event.value),
-      LogSessionSubmitEvent() => submit(),
+      LogSessionSubmitEvent event => submit(event.referCase),
     };
   }
 }
@@ -89,5 +89,10 @@ class LogSessionToggleExtraVisitEvent extends LogSessionEvent {
 }
 
 class LogSessionSubmitEvent extends LogSessionEvent {
-  const LogSessionSubmitEvent();
+  /// Complete the case and ask the patient to consent to a referral.
+  final bool referCase;
+  const LogSessionSubmitEvent({this.referCase = false});
+
+  @override
+  List<Object?> get props => [referCase];
 }

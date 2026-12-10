@@ -853,7 +853,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'نبحث عن مريض مناسب. سيصلك إشعار فور أن نجده.';
 
   @override
-  String get requestSubmittedBackToHome => 'العودة إلى الرئيسية';
+  String get backToHome => 'العودة إلى الرئيسية';
 
   @override
   String get requestSubmittedViewPending => 'عرض المطابقات المعلقة';
@@ -931,4 +931,51 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get logSessionFailed => 'تعذّر حفظ الجلسة. حاول مرة أخرى.';
+
+  @override
+  String get caseCompletedTitle => 'تم إكمال الحالة بنجاح!';
+
+  @override
+  String get caseCompletedMessage =>
+      'تم إكمال هذه الحالة وحفظها في ملفك الشخصي. يرجى تقييم تجربتك مع المريض.';
+
+  @override
+  String get referralConsentTitle => 'تم طلب موافقة الإحالة';
+
+  @override
+  String get referralConsentMessage =>
+      'اكتملت جلستك. تم طلب موافقة المريض، وسيصلك إشعار فور موافقته.';
+
+  @override
+  String get ratePatient => 'قيّم المريض';
+
+  @override
+  String get chatTypeMessageHint => 'اكتب رسالتك...';
+
+  @override
+  String get chatOnline => 'متصل';
+
+  @override
+  String get chatOffline => 'غير متصل';
+
+  @override
+  String get chatEmpty => 'لا توجد رسائل بعد. ابدأ المحادثة!';
+
+  @override
+  String get chatLoadFailed => 'تعذّر تحميل المحادثة. اضغط لإعادة المحاولة.';
+
+  @override
+  String get chatAttachCamera => 'الكاميرا';
+
+  @override
+  String get chatAttachGallery => 'المعرض';
+
+  @override
+  String get chatAttachDocument => 'مستند';
+
+  @override
+  String get chatUploadFailedRetry => 'فشل الرفع. اضغط لإعادة المحاولة.';
+
+  @override
+  String get chatFileTooLarge => 'يجب ألا يتجاوز حجم الملف 10 ميجابايت.';
 }

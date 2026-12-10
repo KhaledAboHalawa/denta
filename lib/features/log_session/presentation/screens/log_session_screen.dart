@@ -6,8 +6,10 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/config/base_state/base_state.dart';
+import '../../domain/entities/log_session_outcome.dart';
 import '../cubit/log_session_cubit.dart';
 import '../utils/log_session_args.dart';
+import '../utils/log_session_navigation.dart';
 import '../widgets/log_session_actions.dart';
 import '../widgets/log_session_form.dart';
 
@@ -34,12 +36,20 @@ class LogSessionScreen extends StatelessWidget {
             previous.submitResponse != current.submitResponse,
         listener: (context, state) {
           final messenger = ScaffoldMessenger.of(context);
-          if (state.submitResponse.isSuccess) {
-            messenger.showSnackBar(
-              SnackBar(content: Text(l10n.logSessionSaved)),
-            );
-            context.pop(true);
-          } else if (state.submitResponse.isError) {
+          final response = state.submitResponse;
+          if (response.isSuccess) {
+            switch (response.data!) {
+              case LogSessionOutcome.sessionSaved:
+                messenger.showSnackBar(
+                  SnackBar(content: Text(l10n.logSessionSaved)),
+                );
+                context.pop(true);
+              case LogSessionOutcome.caseCompleted:
+                context.openCaseCompleted();
+              case LogSessionOutcome.referralRequested:
+                context.openReferralRequested();
+            }
+          } else if (response.isError) {
             messenger.showSnackBar(
               SnackBar(content: Text(l10n.logSessionFailed)),
             );

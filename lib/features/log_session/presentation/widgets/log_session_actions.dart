@@ -28,10 +28,10 @@ class LogSessionActions extends StatelessWidget {
     return BlocBuilder<LogSessionCubit, LogSessionState>(
       builder: (context, state) {
         final isLoading = state.submitResponse.isLoading;
-        void submit() {
+        void submit({bool referCase = false}) {
           FocusManager.instance.primaryFocus?.unfocus();
           context.read<LogSessionCubit>().doIntent(
-            const LogSessionSubmitEvent(),
+            LogSessionSubmitEvent(referCase: referCase),
           );
         }
 
@@ -66,15 +66,14 @@ class LogSessionActions extends StatelessWidget {
                               child: IgnorePointer(
                                 ignoring: !completesCase,
                                 child: CustomButton(
-                                  isLoading: false,
+                                  isLoading:
+                                      isLoading && state.submittingReferral,
                                   height: _buttonHeight,
                                   title: l10n.completeAndRefer,
                                   backgroundColor: colors.secondaryLight,
                                   foregroundColor: colors.primary,
                                   borderColor: colors.primaryAccent,
-                                  // TODO: open the refer case flow once it
-                                  // exists.
-                                  onPressed: () {},
+                                  onPressed: () => submit(referCase: true),
                                 ),
                               ),
                             ),
@@ -88,7 +87,7 @@ class LogSessionActions extends StatelessWidget {
                         duration: const Duration(milliseconds: 200),
                         child: CustomButton(
                           key: ValueKey(completesCase),
-                          isLoading: isLoading,
+                          isLoading: isLoading && !state.submittingReferral,
                           height: _buttonHeight,
                           title: completesCase
                               ? l10n.completeCase
