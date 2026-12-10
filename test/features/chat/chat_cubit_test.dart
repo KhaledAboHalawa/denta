@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:denta/core/config/base_response/result.dart';
+import 'package:denta/core/config/base_state/base_state.dart';
 import 'package:denta/core/errors/errors_handler.dart';
 import 'package:denta/features/chat/domain/entities/chat_attachment_entity.dart';
 import 'package:denta/features/chat/domain/entities/chat_message_entity.dart';
