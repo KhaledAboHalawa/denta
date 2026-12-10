@@ -297,5 +297,15 @@
   "caseCompletedMessage": "تم إكمال هذه الحالة وحفظها في ملفك الشخصي. يرجى تقييم تجربتك مع المريض.",
   "referralConsentTitle": "تم طلب موافقة الإحالة",
   "referralConsentMessage": "اكتملت جلستك. تم طلب موافقة المريض، وسيصلك إشعار فور موافقته.",
-  "ratePatient": "قيّم المريض"
+  "ratePatient": "قيّم المريض",
+  "chatTypeMessageHint": "اكتب رسالتك...",
+  "chatOnline": "متصل",
+  "chatOffline": "غير متصل",
+  "chatEmpty": "لا توجد رسائل بعد. ابدأ المحادثة!",
+  "chatLoadFailed": "تعذّر تحميل المحادثة. اضغط لإعادة المحاولة.",
+  "chatAttachCamera": "الكاميرا",
+  "chatAttachGallery": "المعرض",
+  "chatAttachDocument": "مستند",
+  "chatUploadFailedRetry": "فشل الرفع. اضغط لإعادة المحاولة.",
+  "chatFileTooLarge": "يجب ألا يتجاوز حجم الملف 10 ميجابايت."
 }

@@ -441,5 +441,15 @@
   "caseCompletedMessage": "This case has been completed and saved to your profile. Please rate your experience with the patient.",
   "referralConsentTitle": "Referral Consent Requested",
   "referralConsentMessage": "Your session is complete. The patient has been asked for consent, you'll be notified once they approve.",
-  "ratePatient": "Rate Patient"
+  "ratePatient": "Rate Patient",
+  "chatTypeMessageHint": "Type your message...",
+  "chatOnline": "Online",
+  "chatOffline": "Offline",
+  "chatEmpty": "No messages yet. Say hello!",
+  "chatLoadFailed": "Couldn't load the conversation. Tap to retry.",
+  "chatAttachCamera": "Camera",
+  "chatAttachGallery": "Gallery",
+  "chatAttachDocument": "Document",
+  "chatUploadFailedRetry": "Upload failed. Tap to retry.",
+  "chatFileTooLarge": "Files must be 10 MB or smaller."
 }

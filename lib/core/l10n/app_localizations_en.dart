@@ -951,4 +951,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ratePatient => 'Rate Patient';
+
+  @override
+  String get chatTypeMessageHint => 'Type your message...';
+
+  @override
+  String get chatOnline => 'Online';
+
+  @override
+  String get chatOffline => 'Offline';
+
+  @override
+  String get chatEmpty => 'No messages yet. Say hello!';
+
+  @override
+  String get chatLoadFailed => 'Couldn\'t load the conversation. Tap to retry.';
+
+  @override
+  String get chatAttachCamera => 'Camera';
+
+  @override
+  String get chatAttachGallery => 'Gallery';
+
+  @override
+  String get chatAttachDocument => 'Document';
+
+  @override
+  String get chatUploadFailedRetry => 'Upload failed. Tap to retry.';
+
+  @override
+  String get chatFileTooLarge => 'Files must be 10 MB or smaller.';
 }

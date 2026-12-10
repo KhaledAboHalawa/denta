@@ -38,6 +38,19 @@ abstract final class MediaPicker {
     }
   }
 
+  /// Documents for the chat: PDF and Word files.
+  static Future<List<String>> pickDocuments() async {
+    try {
+      final files = await FilePicker.pickFiles(
+        type: FileType.custom,
+        allowedExtensions: const ['pdf', 'doc', 'docx'],
+      );
+      return files.map((f) => f.path).whereType<String>().toList();
+    } catch (_) {
+      return [];
+    }
+  }
+
   static Future<List<String>> pickPdfs() async {
     try {
       final files = await FilePicker.pickFiles(

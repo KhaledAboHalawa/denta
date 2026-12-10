@@ -948,4 +948,34 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get ratePatient => 'قيّم المريض';
+
+  @override
+  String get chatTypeMessageHint => 'اكتب رسالتك...';
+
+  @override
+  String get chatOnline => 'متصل';
+
+  @override
+  String get chatOffline => 'غير متصل';
+
+  @override
+  String get chatEmpty => 'لا توجد رسائل بعد. ابدأ المحادثة!';
+
+  @override
+  String get chatLoadFailed => 'تعذّر تحميل المحادثة. اضغط لإعادة المحاولة.';
+
+  @override
+  String get chatAttachCamera => 'الكاميرا';
+
+  @override
+  String get chatAttachGallery => 'المعرض';
+
+  @override
+  String get chatAttachDocument => 'مستند';
+
+  @override
+  String get chatUploadFailedRetry => 'فشل الرفع. اضغط لإعادة المحاولة.';
+
+  @override
+  String get chatFileTooLarge => 'يجب ألا يتجاوز حجم الملف 10 ميجابايت.';
 }
